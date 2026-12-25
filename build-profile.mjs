@@ -174,7 +174,7 @@ function banner(mobile) {
   art+=txt('Follow the white rabbit.',p,mobile?251:308,mobile?24:27,'#b2e7c9');
   return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Follow the white rabbit. Lluvia de código verde sobre fondo negro.',art,defs);
 }
-pair('banner',banner);
+pair('matrix-banner',banner);
 // A cinema ticket with a perforated stub on desktop and a full-width button on mobile.
 const frameUrl='https://frame.sotos.workers.dev/';
 const albumUrl='https://github.com/rodricrooc/romantic-anniversary-website';
@@ -280,7 +280,7 @@ pair('social-email',m=>{
 
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
-  picture('banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.').replaceAll('.svg"', '.svg?v=matrix-1"'),
+  picture('matrix-banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.'),
   'Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.',
   '## Proyectos',
   linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),

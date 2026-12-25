@@ -1,8 +1,8 @@
 <!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->
 
 <picture>
-  <source media="(max-width: 820px)" srcset="./banner-mobile.svg?v=matrix-1" />
-  <img src="./banner.svg?v=matrix-1" width="100%" alt="RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit." />
+  <source media="(max-width: 820px)" srcset="./matrix-banner-mobile.svg" />
+  <img src="./matrix-banner.svg" width="100%" alt="RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit." />
 </picture>
 
 Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.
