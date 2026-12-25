@@ -124,57 +124,77 @@ const sceneDefs=`
   <linearGradient id="trail"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/></linearGradient>
   <path id="fir" d="M0 3L-2-7H-18L-8-25L-15-23L-6-40L-11-37L-3-56L-6-54L0-76L6-54L3-56L11-37L6-40L15-23L8-25L18-7H2L0 3Z"/>`;
 
-// The original Matrix masthead. Stagger the columns even in the static view.
-function banner(mobile) {
-  const w=mobile?480:1200, h=mobile?286:352, p=mobile?28:48;
-  const rnd=random(mobile?492:917);
-  const chars=[...'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
-  const cols=mobile?19:45, gap=w/cols, line=22;
-  const rain=repeat(cols,c=>{
-    const n=12+Math.floor(rnd()*11), tail=n*line, dur=8+rnd()*6, phase=rnd();
-    const x=((c+.5)*gap).toFixed(1), y=Math.round(-tail+(h+line+tail)*phase);
-    const glyphs=repeat(n,k=>{
-      const ch=chars[Math.floor(rnd()*chars.length)];
-      const alpha=k===n-1 ? .84 : .11+.53*Math.pow((k+1)/n,1.6);
-      return `<tspan x="${x}" y="${k*line}" fill="${k===n-1?'#b6ffce':'#38cf82'}" opacity="${alpha.toFixed(2)}">${ch}</tspan>`;
+// A continuous loop of code. Two identical runs per column meet at the loop
+// boundary. Without motion the static transform keeps each column staggered.
+function welcome(m) {
+  const w=m?480:1200, h=m?366:528, pad=m?18:40, mid=w/2;
+  const rnd=random(m?712:539);
+  const alphabet=[...'アカサタハムコトリワナサアネクオモヤキハシラツエノ0101010010110110010110ZRX7359'];
+  const glyph=()=>alphabet[Math.floor(rnd()*alphabet.length)];
+  const columns=m?20:40;
+  const rain=repeat(columns,i=>{
+    const size=m?16+Math.floor(rnd()*6):19+Math.floor(rnd()*9);
+    const line=size+(m?3:4), rows=Math.ceil(h/line)+3, span=rows*line;
+    const x=((i+.5)*w/columns).toFixed(1);
+    const dur=(6+7*rnd()).toFixed(2), offset=rnd();
+    const strength=(.48+.51*rnd()).toFixed(2);
+    const chars=repeat(rows-2,j=>{
+      const gain=Math.pow((j+1)/(rows-2),1.7);
+      const tip=j===rows-3;
+      const alpha=tip?1:(.09+gain*(.32+rnd()*.58)).toFixed(2);
+      return `<tspan x="0" y="${j*line}" fill="${tip?'#deffea':j===rows-4?'#6effad':'#28e781'}" opacity="${alpha}">${glyph()}</tspan>`;
     });
-    return `<g class="stream" transform="translate(0 ${y})" style="--from:${-tail}px;animation-duration:${dur.toFixed(2)}s;animation-delay:-${(phase*dur).toFixed(2)}s"><text>${glyphs}</text></g>`;
+    return `<g transform="translate(${x} 0)" opacity="${strength}">
+      <g class="fall" transform="translate(0 ${Math.round((offset-1)*span)})" style="--start:${-span}px;animation-duration:${dur}s;animation-delay:-${(dur*offset).toFixed(2)}s">
+        <text id="line${i}" font-size="${size}">${chars}</text>
+        <use xlink:href="#line${i}" y="${span}"/>
+      </g>
+    </g>`;
   });
-  const defs=`<clipPath id="clip"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="12"/></clipPath>
-    <linearGradient id="shade">
-      <stop stop-color="#060e0b" stop-opacity=".96"/>
-      <stop offset=".44" stop-color="#060e0b" stop-opacity=".84"/>
-      <stop offset=".73" stop-color="#060e0b" stop-opacity=".57"/>
-      <stop offset="1" stop-color="#060e0b" stop-opacity=".24"/>
+  const defs=`<clipPath id="clip"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="14"/></clipPath>
+    <radialGradient id="shade" cx=".5" cy=".505" r=".55" gradientTransform="translate(-.19 .02) scale(1.38 .96)">
+      <stop stop-color="#010705" stop-opacity=".998"/>
+      <stop offset=".54" stop-color="#010705" stop-opacity=".93"/>
+      <stop offset=".79" stop-color="#010705" stop-opacity=".40"/>
+      <stop offset="1" stop-color="#010705" stop-opacity=".05"/>
+    </radialGradient>
+    <linearGradient id="band" x2="0" y2="1">
+      <stop stop-color="#020b06" stop-opacity=".02"/>
+      <stop offset=".3" stop-color="#020b06" stop-opacity=".06"/>
+      <stop offset=".46" stop-color="#020b06" stop-opacity=".68"/>
+      <stop offset=".55" stop-color="#020b06" stop-opacity=".68"/>
+      <stop offset=".73" stop-color="#020b06" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#020b06" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="vignette" x2="0" y2="1">
-      <stop stop-color="#060e0b" stop-opacity=".43"/>
-      <stop offset=".20" stop-color="#060e0b" stop-opacity=".12"/>
-      <stop offset=".62" stop-color="#060e0b" stop-opacity=".02"/>
-      <stop offset="1" stop-color="#060e0b" stop-opacity=".46"/>
-    </linearGradient>`;
+    <linearGradient id="ray"><stop stop-color="#4dfa92" stop-opacity="0"/><stop offset="1" stop-color="#4dfa92" stop-opacity=".85"/></linearGradient>`;
   let art=`<style>
-    @keyframes fall { from { transform:translateY(var(--from)) } to { transform:translateY(${h+line}px) } }
+    @keyframes descend { from { transform:translateY(var(--start)) } to { transform:translateY(0) } }
+    @keyframes blink { 0%,55%{opacity:1} 56%,100%{opacity:.12} }
     @media (prefers-reduced-motion:no-preference) {
-      .stream { animation-name:fall; animation-timing-function:linear; animation-iteration-count:infinite }
+      .fall { animation-name:descend; animation-timing-function:linear; animation-iteration-count:infinite }
+      .cursor { animation:blink 1.4s steps(1,end) infinite }
     }
   </style>
-  <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="12" fill="#070f0b" stroke="#214232" stroke-width="1.5"/>
+  <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="14" fill="#020a06" stroke="#144830" stroke-width="2"/>
   <g clip-path="url(#clip)">
-    <g font-family="${mono}" font-size="${mobile?17:18}" text-anchor="middle" aria-hidden="true">${rain}</g>
+    <g font-family="${mono}" font-weight="500" text-anchor="middle" aria-hidden="true">${rain}</g>
     <rect width="100%" height="100%" fill="url(#shade)"/>
-    <rect width="100%" height="100%" fill="url(#vignette)"/>
+    <rect width="100%" height="100%" fill="url(#band)"/>
   </g>`;
-  art+=lettering(wm,'RODRICROOC',p,mobile?94:166,w-2*p,mobile?72:124,'#f5f1e6',false,3);
-  if(mobile){
-    art+=txt('Ingeniero Civil',p,140,26,C.ink);
-    art+=txt('Informático',p,174,26,C.ink);
-  }else art+=txt('Ingeniero Civil Informático',p,226,29,C.ink,'letter-spacing="1"');
-  art+=`<path d="M${p} ${mobile?208:263}h${mobile?36:48}" stroke="#70e8a4" stroke-width="2.5"/>`;
-  art+=txt('Follow the white rabbit.',p,mobile?251:308,mobile?24:27,'#b2e7c9');
-  return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Follow the white rabbit. Lluvia de código verde sobre fondo negro.',art,defs);
+  const titleY=m?107:152, size=m?24:36;
+  art+=txt('Welcome to my GitHub',mid,titleY,size,'#99ffbf','text-anchor="middle" letter-spacing="1"');
+  art+=`<rect class="cursor" x="${mid+(m?162:234)}" y="${titleY-2}" width="${m?13:20}" height="${m?3:4}" fill="#65ffa0"/>`;
+  art+=lettering(wm,'RODRICROOC',pad,m?184:300,w-2*pad,m?61:130,'#f7f4e9',true,2);
+  art+=`<g transform="translate(${mid} ${m?223:353}) scale(${m ? .83 : 1})">
+    <path d="M-200 0H-56" stroke="url(#ray)" stroke-width="2"/>
+    <path d="M-200 0H-56" stroke="url(#ray)" stroke-width="2" transform="scale(-1 1)"/>
+    <path d="M-21-11L-34 0l13 11M6-17L-6 17M21-11L34 0 21 11" fill="none" stroke="#6effa8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.7"/>
+  </g>`;
+  art+=txt('Follow the white rabbit.',mid,m?277:415,m?22:26,'#cbf3da','text-anchor="middle"');
+  return svg(w,h,'Welcome to my GitHub · RODRICROOC','Follow the white rabbit. Lluvia animada de código verde sobre fondo negro.',art,defs);
 }
-pair('matrix-banner',banner);
+pair('welcome-matrix',welcome);
+
 // A cinema ticket with a perforated stub on desktop and a full-width button on mobile.
 const frameUrl='https://frame.sotos.workers.dev/';
 const albumUrl='https://github.com/rodricrooc/romantic-anniversary-website';
@@ -278,18 +298,44 @@ pair('social-email',m=>{
     </linearGradient>`);
 });
 
+
+// Small, individually clickable links fit in one row on a phone.
+const links=[
+  ['frame','FRAME',frameUrl,88,'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M6 3v18M18 3v18M2 9h4m12 0h4M2 15h4m12 0h4M6 12h12"/>'],
+  ['repos','REPOS','https://github.com/rodricrooc?tab=repositories',88,'<circle cx="6" cy="5" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="19" r="3"/><path d="M6 8v8M18 9q0 4-5 4H9l-3 3"/>'],
+  ['mail','CORREO','mailto:'+email,96,'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M3 6l9 7 9-7"/>']
+];
+const nav=links.map(([id,label,url,width,icon])=>{
+  const body=`<rect x=".5" y=".5" width="${width-1}" height="31" rx="5" fill="#040d09" stroke="#1c5738"/>
+    <g transform="translate(10 8) scale(.66)" fill="none" stroke="#7fffae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`
+    +txt(label,34,20,12,'#f7f4e9','letter-spacing="1" font-weight="bold"');
+  save('link-'+id,svg(width*2,64,label,'',`<g transform="scale(2)">${body}</g>`));
+  return `<a href="${url}"><img src="./link-${id}.svg" alt="${label}" width="${width}" height="32" /></a>`;
+}).join(' ');
+
+// The white rabbit returns as a small pixel mark by the introduction.
+save('rabbit',svg(32,32,'Conejo blanco','',`
+  <g shape-rendering="crispEdges">
+    <path fill="#0a3220" d="M9 0h5v3h2v6h2V2h2V0h5v10h-2v2h3v3h3v6h-3v2h-4v4h3v4H5v-2H1v-6h3v-4h3v-3h5v-4H9Z"/>
+    <path fill="#fff7e9" d="M11 2h2v3h1v5h-3ZM21 2h2v7h-2v3h-2V9h1V4h1ZM14 12h7v2h3v3h3v3h-4v1h-3v7h3v1H7v-3H3v-2h3v-4h3v-2h5Z"/>
+    <path fill="#062d1a" d="M21 16h2v2h-2Z"/><path fill="#4cc48b" d="M12 22h3v2h2v3h-2v-2h-3Z"/>
+  </g>`));
+const heading=(label,icon='')=>`<h2 align="center">${icon}<em>${label}</em></h2>`;
+
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
-  picture('matrix-banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.'),
-  'Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.',
-  '## Proyectos',
+  '<p align="center">'+picture('welcome-matrix','Welcome to my GitHub · RODRICROOC · Follow the white rabbit.')+'</p>',
+  '<p align="center">'+nav+'</p>',
+  heading('Sobre mí','<img src="./rabbit.svg" width="27" height="27" alt="" /> '),
+  '<p align="center"><strong>Ingeniero Civil Informático</strong><br />Diseño interfaces y escribo el código que las hace funcionar.<br />Creé <strong>Frame</strong> para esas noches en que elegir una película toma más tiempo que verla.</p>',
+  heading('Proyectos'),
   linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),
   'En **Frame** puedes buscar por género, guardar películas para después o dejar que el azar elija por ti.',
   linked(albumUrl,'anniversary','Álbum de aniversario · Web interactiva con fotos, música y una carta secreta. Ver el código en GitHub.'),
   'El **álbum** se hojea con el dedo o el teclado. Al desplazarte hacia abajo, las fotos se despliegan en un collage.',
-  '## Tecnologías',
+  heading('Tecnologías'),
   picture('stack',technologies),
-  '## Actividad',
+  heading('Actividad'),
   '<picture>\n  <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />\n  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg" />\n  <img src="./dist/github-snake.svg" width="100%" alt="Mi calendario de contribuciones en GitHub" />\n</picture>',
   '<details>\n<summary>Ver el calendario en 3D</summary>',
   '<a href="./profile-3d-contrib/profile-night-green.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" /><img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Abrir calendario 3D animado" /></picture></a>',

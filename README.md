@@ -1,13 +1,17 @@
 <!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->
 
-<picture>
-  <source media="(max-width: 820px)" srcset="./matrix-banner-mobile.svg" />
-  <img src="./matrix-banner.svg" width="100%" alt="RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit." />
-</picture>
+<p align="center"><picture>
+  <source media="(max-width: 820px)" srcset="./welcome-matrix-mobile.svg" />
+  <img src="./welcome-matrix.svg" width="100%" alt="Welcome to my GitHub · RODRICROOC · Follow the white rabbit." />
+</picture></p>
 
-Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.
+<p align="center"><a href="https://frame.sotos.workers.dev/"><img src="./link-frame.svg" alt="FRAME" width="88" height="32" /></a> <a href="https://github.com/rodricrooc?tab=repositories"><img src="./link-repos.svg" alt="REPOS" width="88" height="32" /></a> <a href="mailto:rodri.crooc@gmail.com"><img src="./link-mail.svg" alt="CORREO" width="96" height="32" /></a></p>
 
-## Proyectos
+<h2 align="center"><img src="./rabbit.svg" width="27" height="27" alt="" /> <em>Sobre mí</em></h2>
+
+<p align="center"><strong>Ingeniero Civil Informático</strong><br />Diseño interfaces y escribo el código que las hace funcionar.<br />Creé <strong>Frame</strong> para esas noches en que elegir una película toma más tiempo que verla.</p>
+
+<h2 align="center"><em>Proyectos</em></h2>
 
 <a href="https://frame.sotos.workers.dev/">
 <picture>
@@ -27,14 +31,14 @@ En **Frame** puedes buscar por género, guardar películas para después o dejar
 
 El **álbum** se hojea con el dedo o el teclado. Al desplazarte hacia abajo, las fotos se despliegan en un collage.
 
-## Tecnologías
+<h2 align="center"><em>Tecnologías</em></h2>
 
 <picture>
   <source media="(max-width: 820px)" srcset="./stack-mobile.svg" />
   <img src="./stack.svg" width="100%" alt="lenguajes · HTML, CSS, JavaScript, TypeScript. desarrollo · React, Next.js, Tailwind CSS, Node.js. herramientas · Vite, Cloudflare, Git, GitHub" />
 </picture>
 
-## Actividad
+<h2 align="center"><em>Actividad</em></h2>
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="title desc"><title id="title">Conejo blanco</title><desc id="desc"></desc><defs></defs>
+  <g shape-rendering="crispEdges">
+    <path fill="#0a3220" d="M9 0h5v3h2v6h2V2h2V0h5v10h-2v2h3v3h3v6h-3v2h-4v4h3v4H5v-2H1v-6h3v-4h3v-3h5v-4H9Z"/>
+    <path fill="#fff7e9" d="M11 2h2v3h1v5h-3ZM21 2h2v7h-2v3h-2V9h1V4h1ZM14 12h7v2h3v3h3v3h-4v1h-3v7h3v1H7v-3H3v-2h3v-4h3v-2h5Z"/>
+    <path fill="#062d1a" d="M21 16h2v2h-2Z"/><path fill="#4cc48b" d="M12 22h3v2h2v3h-2v-2h-3Z"/>
+  </g></svg>
