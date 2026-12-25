@@ -62,7 +62,7 @@ function random(seed) {
   return () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
 }
 
-// One landscape, two crops. The horizon, moon and the rabbit always stay together.
+// Landscape for the contact card.
 function panorama() {
   const rnd=random(405);
   const stars=repeat(120,()=>`<circle cx="${Math.floor(460+rnd()*740)}" cy="${Math.floor(258*rnd())}" r="${(.4+rnd()*1.45).toFixed(1)}" fill="#d4ffdb" opacity="${(.24+rnd()*.67).toFixed(2)}"/>`);
@@ -123,32 +123,58 @@ const sceneDefs=`
   <linearGradient id="fade"><stop stop-color="#041b19"/><stop offset=".37" stop-color="#041b19" stop-opacity=".97"/><stop offset=".68" stop-color="#041b19" stop-opacity="0"/></linearGradient>
   <linearGradient id="trail"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/></linearGradient>
   <path id="fir" d="M0 3L-2-7H-18L-8-25L-15-23L-6-40L-11-37L-3-56L-6-54L0-76L6-54L3-56L11-37L6-40L15-23L8-25L18-7H2L0 3Z"/>`;
-pair('banner',m=>{
-  const w=m?480:1200,h=m?494:412,p=m?24:54;
-  const css=`<style>
-    .glint{opacity:.78}
-    @media(prefers-reduced-motion:no-preference){
-      .shine,.glint{animation:light 3.6s ease-in-out infinite alternate}
-      .rain{animation:fall 14s linear infinite}
-      .meteor{animation:shoot 11s linear infinite}
-    }
-    @keyframes light{from{opacity:.46}to{opacity:1}}
-    @keyframes fall{0%{transform:translateY(-90px);opacity:0}30%,60%{opacity:1}100%{transform:translateY(290px);opacity:0}}
-    @keyframes shoot{0%,80%{opacity:0;transform:translate(72px,-42px)}85%{opacity:1}93%,100%{opacity:0;transform:translate(-45px,26px)}}
-  </style>`;
-  let art=css+`<g clip-path="url(#cut)"><rect width="${w}" height="${h}" fill="#041b19"/>`;
-  art+=`<g transform="${m?'translate(-420 185) scale(.75)':'translate(0 0)'}">${panorama()}</g>`;
-  if(m) art+='<rect y="0" width="480" height="228" fill="url(#veil)"/>';
-  art+=star(p+13,m?37:70,16,mint)+type('DESARROLLO WEB',p+46,m?44:77,m?18:20,mint,mono,'letter-spacing="3"');
-  art+=lettering(wm,'RODRICROOC',p,m?116:204,m?432:665,105,cream,false,-12);
-  art+=type('Ingeniero Civil Informático',p,m?158:259,m?26:34,cream,sans,'letter-spacing=".45"');
-  art+=`<path stroke="${mint}" stroke-width="2" d="M${p} ${m?198:339}h${m?32:52}"/>`;
-  art+=type('Follow the white rabbit.',p+(m?47:70),m?206:348,m?24:30,mint,serif,'font-style="italic"')+'</g>';
-  return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Un conejo blanco contempla la luna sobre un lago entre montañas.',art,sceneDefs+
-    `<clipPath id="cut"><rect width="${w}" height="${h}" rx="18"/></clipPath>
-    <linearGradient id="veil" x2="0" y2="1"><stop offset=".82" stop-color="#041b19"/><stop offset="1" stop-color="#041b19" stop-opacity="0"/></linearGradient>`);
-});
 
+// The original Matrix masthead. Stagger the columns even in the static view.
+function banner(mobile) {
+  const w=mobile?480:1200, h=mobile?286:352, p=mobile?28:48;
+  const rnd=random(mobile?492:917);
+  const chars=[...'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  const cols=mobile?19:45, gap=w/cols, line=22;
+  const rain=repeat(cols,c=>{
+    const n=12+Math.floor(rnd()*11), tail=n*line, dur=8+rnd()*6, phase=rnd();
+    const x=((c+.5)*gap).toFixed(1), y=Math.round(-tail+(h+line+tail)*phase);
+    const glyphs=repeat(n,k=>{
+      const ch=chars[Math.floor(rnd()*chars.length)];
+      const alpha=k===n-1 ? .84 : .11+.53*Math.pow((k+1)/n,1.6);
+      return `<tspan x="${x}" y="${k*line}" fill="${k===n-1?'#b6ffce':'#38cf82'}" opacity="${alpha.toFixed(2)}">${ch}</tspan>`;
+    });
+    return `<g class="stream" transform="translate(0 ${y})" style="--from:${-tail}px;animation-duration:${dur.toFixed(2)}s;animation-delay:-${(phase*dur).toFixed(2)}s"><text>${glyphs}</text></g>`;
+  });
+  const defs=`<clipPath id="clip"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="12"/></clipPath>
+    <linearGradient id="shade">
+      <stop stop-color="#060e0b" stop-opacity=".96"/>
+      <stop offset=".44" stop-color="#060e0b" stop-opacity=".84"/>
+      <stop offset=".73" stop-color="#060e0b" stop-opacity=".57"/>
+      <stop offset="1" stop-color="#060e0b" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="vignette" x2="0" y2="1">
+      <stop stop-color="#060e0b" stop-opacity=".43"/>
+      <stop offset=".20" stop-color="#060e0b" stop-opacity=".12"/>
+      <stop offset=".62" stop-color="#060e0b" stop-opacity=".02"/>
+      <stop offset="1" stop-color="#060e0b" stop-opacity=".46"/>
+    </linearGradient>`;
+  let art=`<style>
+    @keyframes fall { from { transform:translateY(var(--from)) } to { transform:translateY(${h+line}px) } }
+    @media (prefers-reduced-motion:no-preference) {
+      .stream { animation-name:fall; animation-timing-function:linear; animation-iteration-count:infinite }
+    }
+  </style>
+  <rect x="1" y="1" width="${w-2}" height="${h-2}" rx="12" fill="#070f0b" stroke="#214232" stroke-width="1.5"/>
+  <g clip-path="url(#clip)">
+    <g font-family="${mono}" font-size="${mobile?17:18}" text-anchor="middle" aria-hidden="true">${rain}</g>
+    <rect width="100%" height="100%" fill="url(#shade)"/>
+    <rect width="100%" height="100%" fill="url(#vignette)"/>
+  </g>`;
+  art+=lettering(wm,'RODRICROOC',p,mobile?94:166,w-2*p,mobile?72:124,'#f5f1e6',false,3);
+  if(mobile){
+    art+=txt('Ingeniero Civil',p,140,26,C.ink);
+    art+=txt('Informático',p,174,26,C.ink);
+  }else art+=txt('Ingeniero Civil Informático',p,226,29,C.ink,'letter-spacing="1"');
+  art+=`<path d="M${p} ${mobile?208:263}h${mobile?36:48}" stroke="#70e8a4" stroke-width="2.5"/>`;
+  art+=txt('Follow the white rabbit.',p,mobile?251:308,mobile?24:27,'#b2e7c9');
+  return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Follow the white rabbit. Lluvia de código verde sobre fondo negro.',art,defs);
+}
+pair('banner',banner);
 // A cinema ticket with a perforated stub on desktop and a full-width button on mobile.
 const frameUrl='https://frame.sotos.workers.dev/';
 const albumUrl='https://github.com/rodricrooc/romantic-anniversary-website';
@@ -254,7 +280,7 @@ pair('social-email',m=>{
 
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
-  picture('banner','RODRICROOC · Ingeniero Civil Informático · Desarrollo web. Follow the white rabbit.'),
+  picture('banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.'),
   'Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.',
   '## Proyectos',
   linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),

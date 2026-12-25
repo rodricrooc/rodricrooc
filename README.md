@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(max-width: 820px)" srcset="./banner-mobile.svg" />
-  <img src="./banner.svg" width="100%" alt="RODRICROOC · Ingeniero Civil Informático · Desarrollo web. Follow the white rabbit." />
+  <img src="./banner.svg" width="100%" alt="RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit." />
 </picture>
 
 Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.
