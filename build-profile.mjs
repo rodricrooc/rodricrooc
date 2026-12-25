@@ -20,7 +20,7 @@ function svg(w,h,title,description,art,defs=''){
 function save(name,s){fs.writeFileSync(path.join(out,name+'.svg'),s);}
 function pair(name,render){for(const mobile of [false,true])save(name+(mobile?'-mobile':''),render(mobile));}
 function picture(name,alt){
- return '<picture>\n  <source media="(max-width: 767px)" srcset="./'+name+'-mobile.svg" />\n  <img src="./'+name+'.svg" width="100%" alt="'+esc(alt)+'" />\n</picture>';
+ return '<picture>\n  <source media="(max-width: 820px)" srcset="./'+name+'-mobile.svg" />\n  <img src="./'+name+'.svg" width="100%" alt="'+esc(alt)+'" />\n</picture>';
 }
 const linked=(url,name,alt)=>'<a href="'+url+'">\n'+picture(name,alt)+'\n</a>';
 
@@ -38,59 +38,6 @@ function lettering(font,label,x,baseline,maxWidth,maxHeight,fill,center=false,ga
  const extra=center?(maxWidth-(xMax-xMin)*scale)/2:0;
  return '<g aria-hidden="true" transform="translate('+(x+extra-xMin*scale)+' '+baseline+') scale('+scale+' '+(-scale)+')" fill="'+fill+'">'+paths+'</g>';
 }
-function banner(mobile){
- const w=mobile?480:1200,h=mobile?286:352,p=mobile?28:44;
- let seed=mobile?492:917;
- const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
- const chars=[...'アイウエオカキクケコサシスセソタチツテト0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
- const cols=mobile?19:45,gap=w/cols,line=22;
- let rain='<g class="rain" aria-hidden="true" text-anchor="middle">';
- for(let c=0;c<cols;c++){
-  const n=12+Math.floor(rnd()*11),tail=n*line,dur=7+rnd()*6;
-  rain+='<g><animateTransform attributeName="transform" type="translate" values="0 '+(-tail)+';0 '+(h+line)+'" dur="'+dur.toFixed(2)+'s" begin="-'+(rnd()*dur).toFixed(2)+'s" repeatCount="indefinite"/>';
-  for(let k=0;k<n;k++)rain+=txt(chars[Math.floor(rnd()*chars.length)],((c+.5)*gap).toFixed(1),k*line,17,k===n-1?'#bdf8d7':'#26b37a','opacity="'+(.1+.46*(k+1)/n).toFixed(2)+'"');
-  rain+='</g>';
- }
- rain+='</g>';
- let art='<style>@media(prefers-reduced-motion:reduce){.rain{display:none}}</style>';
- art+='<rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="12" fill="'+C.bg+'" stroke="'+C.border+'"/>';
- art+='<g clip-path="url(#clip)">'+rain+'<rect width="'+w+'" height="'+h+'" fill="url(#shade)"/></g>';
- art+=lettering(wm,'RODRICROOC',p,mobile?99:169,w-2*p,mobile?72:124,'#f3efe4',false,-8);
- if(mobile){
-  art+=txt('Ingeniero Civil',p,145,26,C.ink);
-  art+=txt('Informático',p,178,26,C.ink);
- }else art+=txt('Ingeniero Civil Informático',p,226,29,C.ink,'letter-spacing="1"');
- art+='<path d="M'+p+' '+(mobile?211:263)+'h40" stroke="#dce5d3" stroke-width="2"/>';
- art+=txt('Follow the white rabbit.',p,mobile?254:309,mobile?24:27,C.ink);
- return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Follow the white rabbit. Tipografía serif Libre Bodoni Bold y Bodoni Moda; lluvia Matrix animada con movimiento reducido.',art,'<clipPath id="clip"><rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="12"/></clipPath><linearGradient id="shade"><stop stop-color="#080f0c" stop-opacity=".97"/><stop offset=".48" stop-color="#080f0c" stop-opacity=".88"/><stop offset="1" stop-color="#080f0c" stop-opacity=".1"/></linearGradient>');
-}
-pair('banner',banner);
-
-function frameProject(mobile){
- const w=mobile?480:1200,h=mobile?568:380,green='#062b1b',p=mobile?24:44;
- let art='<rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="12" fill="url(#ivory)" stroke="#d0c6ae"/>';
- art+='<g clip-path="url(#card)">';
- art+='<rect width="'+w+'" height="'+h+'" filter="url(#paper)" opacity=".045"/>';
- if(mobile){
-  art+=lettering(italicWm,'Frame',p,140,w-2*p,108,green,true);
-  art+='<text x="240" y="183" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="27" fill="'+green+'">Tu cine. Tus historias.</text>';
-  art+='<image xlink:href="'+artUri+'" x="6" y="203" width="468" height="254" preserveAspectRatio="xMidYMid meet"/>';
-  art+='<rect x="'+p+'" y="486" width="'+(w-2*p)+'" height="56" rx="5" fill="'+green+'"/>';
-  art+='<text x="222" y="522" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="27" fill="#f4f0e6">Explorar Frame</text>';
-  art+='<path d="M363 522v-16h-16m16 0-20 20" fill="none" stroke="#f4f0e6" stroke-width="1.8"/>';
- }else{
-  art+=lettering(italicWm,'Frame',p,192,494,139,green);
-  art+='<text x="'+p+'" y="244" font-family="Georgia, Times New Roman, serif" font-size="32" fill="'+green+'">Tu cine. Tus historias.</text>';
-  art+='<rect x="'+p+'" y="286" width="326" height="60" rx="5" fill="'+green+'"/>';
-  art+='<text x="'+(p+30)+'" y="325" font-family="Georgia, Times New Roman, serif" font-size="28" fill="#f4f0e6">Explorar Frame</text>';
-  art+='<path d="M'+(p+285)+' 324v-17h-17m17 0-21 21" fill="none" stroke="#f4f0e6" stroke-width="1.8"/>';
-  art+='<image xlink:href="'+artUri+'" x="572" y="12" width="652" height="356" preserveAspectRatio="xMidYMid meet"/>';
- }
- art+='</g>';
- return svg(w,h,'Frame · Tu cine. Tus historias.','Explorar Frame. Portadas originales de una costa nocturna, un pasaje de arquitectura verde y un paisaje ocre.',art,'<clipPath id="card"><rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" rx="11"/></clipPath><linearGradient id="ivory" x2="1" y2="1"><stop stop-color="#f7f1e2"/><stop offset="1" stop-color="#e9e1cf"/></linearGradient><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" stitchTiles="stitch" seed="31"/><feColorMatrix type="saturate" values="0"/></filter>');
-}
-pair('frame-project',frameProject);
-
 function prepareIcon(key){
  let source=icons[key].svg.trim();
  const match=source.match(/viewBox=["']([^"']+)["']/),view=match?match[1]:'0 0 128 128';
@@ -99,143 +46,239 @@ function prepareIcon(key){
  if(key==='github')body=body.replace(/#181616|#000000|#000\b/g,C.ink);
  return {view,body};
 }
-function stack(mobile){
- const w=mobile?480:1200,h=mobile?448:204,p=mobile?6:2,gap=mobile?8:10,cols=mobile?3:6,rows=12/cols;
- const cw=(w-p*2-gap*(cols-1))/cols,ch=(h-p*2-gap*(rows-1))/rows;
- let art='';
- Object.keys(icons).forEach((key,i)=>{
-  const x=p+(i%cols)*(cw+gap),y=p+Math.floor(i/cols)*(ch+gap),icon=prepareIcon(key),size=mobile?40:43;
-  art+='<rect x="'+x+'" y="'+y+'" width="'+cw+'" height="'+ch+'" rx="7" fill="'+C.panel+'" stroke="'+C.border+'"/>';
-  if(mobile){
-   art+='<svg x="'+(x+(cw-size)/2)+'" y="'+(y+12)+'" width="'+size+'" height="'+size+'" viewBox="'+icon.view+'">'+icon.body+'</svg>';
-   art+=txt(icons[key].label,x+cw/2,y+83,key==='tailwind'?19:21,C.ink,'text-anchor="middle"');
-  }else{
-   art+='<svg x="'+(x+14)+'" y="'+(y+(ch-size)/2)+'" width="'+size+'" height="'+size+'" viewBox="'+icon.view+'">'+icon.body+'</svg>';
-   art+=txt(icons[key].label,x+70,y+ch/2+7,key==='typescript'||key==='tailwind'?18:20);
+
+// No external images, JS or fonts at render time. Rebuild with node build-profile.mjs .
+const cream = '#fff5df', mint = '#9bf1c7', forest = '#083a30';
+const serif = 'Georgia, Times New Roman, serif';
+const sans = 'Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif';
+const type = (s,x,y,size,fill=cream,font=sans,attr='') =>
+  `<text x="${x}" y="${y}" fill="${fill}" font-family="${font}" font-size="${size}" ${attr}>${esc(s)}</text>`;
+const repeat = (n,draw) => Array.from({length:n},(_,i)=>draw(i)).join('');
+const star = (x,y,r,color=cream) =>
+  `<path transform="translate(${x} ${y}) scale(${r/10})" fill="${color}" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z"/>`;
+const arrow = (x,y,color) =>
+  `<path d="M${x} ${y}l19-19m-18 0h18v18" fill="none" stroke="${color}" stroke-width="2.7"/>`;
+function random(seed) {
+  return () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
+}
+
+// One landscape, two crops. The horizon, moon and the rabbit always stay together.
+function panorama() {
+  const rnd=random(405);
+  const stars=repeat(120,()=>`<circle cx="${Math.floor(460+rnd()*740)}" cy="${Math.floor(258*rnd())}" r="${(.4+rnd()*1.45).toFixed(1)}" fill="#d4ffdb" opacity="${(.24+rnd()*.67).toFixed(2)}"/>`);
+  // Falling characters stay behind the mountains and out of the wordmark.
+  const rain=repeat(13,i=>{
+    const y=Math.floor(-120*rnd());
+    return `<g transform="translate(${595+i*48} ${y})"><g class="rain" style="animation-delay:-${i*1.7}s">`+
+      repeat(8,j=>txt('01{}[]*+<>/10'[Math.floor(rnd()*13)],0,j*19,15,mint,`opacity="${(j+1)*.022}"`))+'</g></g>';
+  });
+  const reflections=repeat(73,i=>{
+    const t=i/73, width=3+Math.floor((1-t)*62*rnd()), x=Math.floor(992-width/2+(rnd()-.5)*(150-68*t));
+    return `M${x} ${Math.floor(277+t*84)}h${width}`;
+  });
+  const pines=repeat(38,i=>{
+    const x=1060+i*4,y=Math.round(332-(x-1060)*.39),s=((.15+.85*rnd())*(.14+i*.022)).toFixed(2);
+    return `<use xlink:href="#fir" transform="translate(${x} ${y}) scale(${s})"/>`;
+  });
+  return `
+    <rect width="1200" height="412" fill="url(#sky)"/>
+    ${stars}${rain}
+    <g fill="none" stroke="#a0dfba" stroke-width="1" opacity=".48">
+      <circle cx="992" cy="179" r="143" stroke-dasharray="2 6"/>
+      <circle cx="992" cy="179" r="158"/>
+      <path d="M677 156Q861 -9 1083 43T1332 252"/>
+    </g>
+    <circle cx="992" cy="179" r="119" fill="url(#moon)"/>
+    <g stroke="#fffee6" opacity=".5"><path d="M810 158h175m88-16h102m-116 9h80M763 174h154m-87 6h125"/></g>
+    <g class="shine">${star(810,77,13)}${star(1134,109,9)}${star(694,184,8)}${star(842,112,5)}</g>
+    <g class="meteor"><path d="M856 89l-87 51" stroke="url(#trail)" stroke-width="2"/>${star(769,140,5)}</g>
+    <path d="M300 295V214L590 225 691 195 748 216 820 175 833 178 861 159 883 175 893 172 962 215 1008 190 1024 193 1063 169 1090 184 1148 139 1162 145 1200 111V296Z" fill="#64af93"/>
+    <path d="M751 228L861 159 833 192 849 187 814 220ZM895 202L962 215 1008 190 970 217 982 217 938 236ZM1051 215L1148 139 1130 164 1137 162 1096 209Z" fill="#cde6ba"/>
+    <path d="M355 295V248L646 220 699 230 752 191 767 201 778 199 846 241 904 209 917 215 945 204 1012 239 1116 178 1147 189 1200 152V298Z" fill="#287e6e"/>
+    <path d="M664 258L752 191 741 208 748 206 698 249M849 257L904 209 897 220 909 219 892 234M1032 232L1116 178 1103 198 1114 196 1060 236" fill="#60b599"/>
+    <path d="M0 287V230L589 198 681 253 761 227 781 234 809 220 914 258 958 242 991 263 1082 221 1101 228 1170 184 1200 190V288Z" fill="#115246"/>
+    <path d="M0 275L552 215 614 233 642 228 706 264 849 244 928 269 990 274 1122 239 1200 200V293H0Z" fill="#07342e"/>
+    <path d="M0 274H1200V412H0Z" fill="url(#lake)"/>
+    <path d="M700 276H1170M654 281H921M880 291h92m68 3h93M766 307h158m100 7h134M712 321h175m-160 12h226m-78 14h92" stroke="#8de2ba" stroke-width="2" opacity=".56"/>
+    <path d="${reflections}" stroke="#fff3bf" stroke-width="2" class="glint"/>
+    <g fill="#062421">${pines}<path d="M1200 264Q1123 309 1054 327L994 336 1034 339 976 355H1200Z"/></g>
+    <path d="M1200 297L1116 331 1078 333 998 373 826 412H1200Z" fill="#041915"/>
+    <path d="M0 244L565 266 724 310 793 308 852 322 882 325 905 337 899 348 871 351 859 370 834 375 807 412H0Z" fill="#051714"/>
+    <path d="M580 270L716 306 797 305 850 320 884 324 906 337 864 329 843 330 793 316 733 316Z" fill="#3b896f"/>
+    <path d="M813 340l62-6 24 5-34 1-17 17 1-14ZM795 373l39-17-19 18-34 15Z" fill="#113d32"/>
+    <g fill="#051714"><path d="M761 314l-13-28 18 21-2-19 9 16 9-20-4 22 17-12-12 19Z M869 328l-8-16 12 10 1-14 5 15 7-8-3 13Z"/></g>
+    <g transform="translate(808 238) scale(.88)" fill="#fff8e5">
+      <path d="M17 86C3 78 6 58 20 49Q33 41 34 32Q25 21 24 4Q34 5 42 28Q41 8 49 0Q56 13 49 29Q60 29 65 41Q65 47 53 48Q49 50 51 61L53 82Q63 83 61 87H42Q38 89 17 86Z"/>
+      <circle cx="8" cy="73" r="8"/><circle cx="55" cy="38" r="2.1" fill="#092c22"/>
+      <path fill="#aecdb9" d="M19 83Q46 87 34 60Q46 68 41 80L49 86H19Z"/>
+    </g>
+    <path d="M0 0H1200V412H0Z" fill="url(#fade)"/>`;
+}
+const sceneDefs=`
+  <radialGradient id="sky" cx="83%" cy="65%" r="65%" gradientTransform="translate(0 -0.35) scale(1 1.55)">
+    <stop stop-color="#b8f3bc"/><stop offset=".43" stop-color="#268575"/><stop offset=".76" stop-color="#0a423b"/><stop offset="1" stop-color="#051c1b"/>
+  </radialGradient>
+  <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fffae9"/><stop offset="1" stop-color="#ffda89"/></linearGradient>
+  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#66b496"/><stop offset=".38" stop-color="#1c7666"/><stop offset="1" stop-color="#042421"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="#041b19"/><stop offset=".37" stop-color="#041b19" stop-opacity=".97"/><stop offset=".68" stop-color="#041b19" stop-opacity="0"/></linearGradient>
+  <linearGradient id="trail"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/></linearGradient>
+  <path id="fir" d="M0 3L-2-7H-18L-8-25L-15-23L-6-40L-11-37L-3-56L-6-54L0-76L6-54L3-56L11-37L6-40L15-23L8-25L18-7H2L0 3Z"/>`;
+pair('banner',m=>{
+  const w=m?480:1200,h=m?494:412,p=m?24:54;
+  const css=`<style>
+    .glint{opacity:.78}
+    @media(prefers-reduced-motion:no-preference){
+      .shine,.glint{animation:light 3.6s ease-in-out infinite alternate}
+      .rain{animation:fall 14s linear infinite}
+      .meteor{animation:shoot 11s linear infinite}
+    }
+    @keyframes light{from{opacity:.46}to{opacity:1}}
+    @keyframes fall{0%{transform:translateY(-90px);opacity:0}30%,60%{opacity:1}100%{transform:translateY(290px);opacity:0}}
+    @keyframes shoot{0%,80%{opacity:0;transform:translate(72px,-42px)}85%{opacity:1}93%,100%{opacity:0;transform:translate(-45px,26px)}}
+  </style>`;
+  let art=css+`<g clip-path="url(#cut)"><rect width="${w}" height="${h}" fill="#041b19"/>`;
+  art+=`<g transform="${m?'translate(-420 185) scale(.75)':'translate(0 0)'}">${panorama()}</g>`;
+  if(m) art+='<rect y="0" width="480" height="228" fill="url(#veil)"/>';
+  art+=star(p+13,m?37:70,16,mint)+type('DESARROLLO WEB',p+46,m?44:77,m?18:20,mint,mono,'letter-spacing="3"');
+  art+=lettering(wm,'RODRICROOC',p,m?116:204,m?432:665,105,cream,false,-12);
+  art+=type('Ingeniero Civil Informático',p,m?158:259,m?26:34,cream,sans,'letter-spacing=".45"');
+  art+=`<path stroke="${mint}" stroke-width="2" d="M${p} ${m?198:339}h${m?32:52}"/>`;
+  art+=type('Follow the white rabbit.',p+(m?47:70),m?206:348,m?24:30,mint,serif,'font-style="italic"')+'</g>';
+  return svg(w,h,'RODRICROOC · Ingeniero Civil Informático','Un conejo blanco contempla la luna sobre un lago entre montañas.',art,sceneDefs+
+    `<clipPath id="cut"><rect width="${w}" height="${h}" rx="18"/></clipPath>
+    <linearGradient id="veil" x2="0" y2="1"><stop offset=".82" stop-color="#041b19"/><stop offset="1" stop-color="#041b19" stop-opacity="0"/></linearGradient>`);
+});
+
+// A cinema ticket with a perforated stub on desktop and a full-width button on mobile.
+const frameUrl='https://frame.sotos.workers.dev/';
+const albumUrl='https://github.com/rodricrooc/romantic-anniversary-website';
+const email='rodri.crooc@gmail.com';
+const sectionTag=(s,x,y,color)=>type(s,x,y,20,color,mono,'letter-spacing="2" font-weight="bold"');
+
+pair('frame-project',m=>{
+  const w=m?480:1200,h=m?568:400,p=m?26:48;
+  const defs=`<clipPath id="ticket"><rect width="${w}" height="${h}" rx="17"/></clipPath>
+    <linearGradient id="paper" x2="1" y2=".7"><stop stop-color="#fff8e7"/><stop offset="1" stop-color="#e8dabd"/></linearGradient>
+    <mask id="tear"><rect width="100%" height="100%" fill="white"/>
+      ${m?'':'<circle cx="1100" cy="0" r="17"/><circle cx="1100" cy="400" r="17"/>'}</mask>`;
+  let art=`<g clip-path="url(#ticket)" mask="url(#tear)"><rect width="100%" height="100%" fill="url(#paper)"/>
+    <rect x=".9" y=".9" width="${w-1.8}" height="${h-1.8}" rx="17" stroke="#b89b64" stroke-width="1.8" fill="none" opacity=".55"/>`;
+  art+=sectionTag('01   /   CINE SOCIAL',p,m?46:57,forest);
+  art+=star(m?438:1046,m?39:48,15,forest);
+  art+=lettering(italicWm,'Frame',p,m?154:196,w-2*p,m?83:106,forest,m);
+  art+=type('Tu cine. Tus historias.',m?240:p,m?198:250,m?30:37,forest,serif,m?'text-anchor="middle"':'');
+  art+=`<image xlink:href="${artUri}" x="${m?0:456}" y="${m?211:54}" width="${m?480:652}" height="${m?240:326}" preserveAspectRatio="xMidYMid meet"/>`;
+  art+=`<rect x="${p}" y="${m?475:292}" rx="33" width="${m?428:312}" height="66" fill="${forest}"/>`;
+  art+=type('Explorar Frame',m?117:83,m?518:335,27,cream,sans,'font-weight="600"');
+  art+=arrow(m?347:301,m?518:335,cream);
+  if(!m){
+    const rnd=random(987);
+    art+='<path d="M1100 18V382" stroke="#9c977c" stroke-width="2" stroke-dasharray="6 7"/>';
+    art+=type('35 MM',1150,60,19,forest,mono,'text-anchor="middle"');
+    art+=repeat(54,i=>`<path d="M1126 ${89+5*i}h48" stroke="${forest}" stroke-width="${1+Math.floor(rnd()*4)}"/>`);
   }
- });
- return svg(w,h,'Tecnologías y herramientas','HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Vite, Cloudflare, Git y GitHub. No se indican niveles de dominio.',art);
-}
-pair('stack',stack);
+  return svg(w,h,'Frame · Cine social','Explora películas por género, guarda las que quieras ver o deja que el azar elija por ti.',art+'</g>',defs);
+});
 
-const contacts=[
- {no:'01',key:'email',title:'Gmail',url:'mailto:rodri.crooc@gmail.com',display:'rodri.crooc@gmail.com'},
- {no:'02',key:'frame',title:'Frame',url:'https://frame.sotos.workers.dev/',display:'frame.sotos.workers.dev'},
- {no:'03',key:'github',title:'GitHub',url:'https://github.com/rodricrooc?tab=repositories',display:'github.com/rodricrooc'}
+// A record slipping out of a sleeve, a letter and a heart seal.
+function keepsake() {
+  return `<g transform="translate(18 0)">
+    <circle cx="230" cy="109" r="102" fill="#230e23" stroke="#edac9e" stroke-width="2"/>
+    ${repeat(13,i=>`<circle cx="230" cy="109" r="${45+4*i}" fill="none" stroke="#ed8f9f" opacity=".27"/>`)}
+    <path d="M230 109L255 13A99 99 0 0 1 319 67Z" fill="#f3a9ca" opacity=".18"/>
+    <circle cx="230" cy="109" r="37" fill="#ffa49c"/><circle cx="230" cy="109" r="7" fill="#401733"/>
+    <g transform="rotate(-11 125 135)">
+      <rect x="20" y="69" width="201" height="140" rx="5" fill="#ffe9cc"/>
+      <path d="M20 205l100-83 101 83" fill="#fbd3bb" stroke="#d38c79" stroke-width="2"/>
+      <path d="M20 72l95 81q6 5 12 0l94-81" fill="#ffefd9" stroke="#d38c79" stroke-width="2"/>
+      <path d="M121 167C56 126 107 100 121 129C140 98 182 130 121 167" fill="#b52845"/>
+    </g>
+    ${star(63,45,16)}${star(105,28,7)}${star(310,197,12)}
+  </g>`;
+}
+pair('anniversary',m=>{
+  const w=m?480:1200,h=m?425:282,p=m?26:48;
+  let art=`<rect width="${w}" height="${h}" fill="url(#wine)" rx="17"/>
+    <g transform="${m?'translate(89 68) scale(.82)':'translate(763 28)'}">${keepsake()}</g>`;
+  art+=sectionTag('02   /   WEB INTERACTIVA',p,m?46:57,'#ffc8bb');
+  art+=arrow(w-p-21,m?48:60,cream);
+  art+=type('Álbum de aniversario',p,m?311:142,m?44:66,cream,serif,'font-style="italic"');
+  art+=type('Fotos, música y una carta secreta.',p,m?353:191,m?24:29,'#ffe2dc');
+  art+=type('Ver código en GitHub',p,m?397:246,m?22:24,cream,sans,'font-weight="bold"');
+  return svg(w,h,'Álbum de aniversario','Sitio personalizable con fotos, música y una carta secreta. Ver código en GitHub.',art,
+    '<linearGradient id="wine" x2="1" y2=".6"><stop stop-color="#4c1027"/><stop offset=".78" stop-color="#922740"/><stop offset="1" stop-color="#67172e"/></linearGradient>');
+});
+
+// Group related tools, keeping their official colors and readable labels.
+const groups=[
+  ['LENGUAJES',['html','css','javascript','typescript']],
+  ['DESARROLLO',['react','nextjs','tailwind','nodejs']],
+  ['HERRAMIENTAS',['vite','cloudflare','git','github']]
 ];
-function contactIcon(key,x,y,size){
- if(key==='github'){const icon=prepareIcon('github');return '<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="'+icon.view+'">'+icon.body+'</svg>';}
- const g=key==='email'?'<rect x="3" y="6" width="26" height="20" rx="2"/><path d="m4 7 12 10L28 7"/>':'<rect x="4" y="3" width="24" height="26" rx="2"/><path d="M10 3v26m12-26v26M4 10h6m-6 7h6m-6 7h6m12-14h6m-6 7h6m-6 7h6"/><path d="m14 11 6 5-6 5z" fill="'+C.green+'" stroke="none"/>';
- return '<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 32 32"><g fill="none" stroke="'+(key==='email'?C.ink:C.green)+'" stroke-width="1.6" stroke-linejoin="round">'+g+'</g></svg>';
-}
-function contact(channel,mobile){
- const w=mobile?480:1200,h=mobile?140:88,p=mobile?22:24;
- let art='<rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="8" fill="'+C.panel+'" stroke="'+C.border+'"/>';
- art+=txt(channel.no,p,mobile?49:53,mobile?24:23,C.green);
- art+=contactIcon(channel.key,mobile?68:100,mobile?27:23,mobile?33:36);
- art+=txt(channel.title,mobile?119:170,mobile?50:53,mobile?28:25);
- art+=txt(channel.display,mobile?p:350,mobile?104:53,mobile?25:22,C.muted);
- const ax=w-(mobile?40:45),ay=mobile?45:45;
- art+='<path d="M'+ax+' '+(ay+9)+'v-17h-17m17 0-20 20" fill="none" stroke="'+C.green+'" stroke-width="2"/>';
- return svg(w,h,channel.title+' · '+channel.display,'Abrir '+channel.title+': '+channel.display,art);
-}
-for(const channel of contacts)pair('social-'+channel.key,mobile=>contact(channel,mobile));
-
-const headings=[['01','SOBRE MÍ','about-heading'],['02','PROYECTO DESTACADO','projects'],['03','TECNOLOGÍAS','stack-heading'],['04','CONECTEMOS','connect'],['05','ACTIVIDAD','activity'],['06','BIBLIOTECA','library']];
-for(const [no,label,file] of headings)pair(file,mobile=>{
- const w=mobile?480:1200,h=mobile?60:66;
- const art=txt(no+' / '+label,0,mobile?34:37,mobile?24:25,C.green)+'<path d="M0 '+(h-7)+'H'+w+'" stroke="'+C.border+'"/>';
- return svg(w,h,no+' / '+label,'Encabezado de sección',art);
-});
-for(const item of [{name:'git',label:'Pro Git',desc:'Control de versiones',icon:'git'},{name:'typescript',label:'TypeScript Handbook',desc:'Tipos y herramientas',icon:'typescript'},{name:'react',label:'Learn React',desc:'Componentes e interfaces',icon:'react'}]){
- pair('book-'+item.name,mobile=>{
-  const w=mobile?480:1200,h=mobile?100:84,icon=prepareIcon(item.icon);
-  let art='<rect x="1" y="1" width="'+(w-2)+'" height="'+(h-2)+'" rx="7" fill="'+C.panel+'" stroke="'+C.border+'"/>';
-  art+='<svg x="20" y="'+(mobile?28:22)+'" width="40" height="40" viewBox="'+icon.view+'">'+icon.body+'</svg>';
-  art+=txt(item.label,80,mobile?57:51,mobile?25:25);
-  if(!mobile)art+=txt(item.desc,520,51,21,C.muted);
-  art+='<path d="M'+(w-47)+' '+(h/2+8)+'v-16h-16m16 0-20 20" stroke="'+C.green+'" stroke-width="2" fill="none"/>';
-  return svg(w,h,item.label,item.desc,art);
- });
-}
-pair('footer',mobile=>{
- const w=mobile?480:1200,h=mobile?70:72;
- let art='<path d="M0 1H'+w+'" stroke="'+C.border+'"/>';
- if(mobile){
-  art+=txt('Seguir aprendiendo.',0,30,23,C.muted);
-  art+=txt('Seguir construyendo.',0,60,23,C.muted);
- }else art+=txt('Seguir aprendiendo. Seguir construyendo.',0,44,21,C.muted);
- return svg(w,h,'Seguir aprendiendo. Seguir construyendo.','',art);
+const technologies=groups.map(([label,keys])=>label.toLowerCase()+' · '+keys.map(k=>icons[k].label).join(', ')).join('. ');
+pair('stack',m=>{
+  const w=m?480:1200,h=m?528:360;
+  let art=`<rect width="${w}" height="${h}" rx="17" fill="#071f1d"/>`;
+  groups.forEach(([label,keys],i)=>{
+    const top=m?i*171+4:i*120;
+    if(i) art+=`<path d="M${m?24:44} ${top}H${m?456:1156}" stroke="#2a514a" stroke-width="1.5"/>`;
+    art+=type(label,m?25:45,top+(m?41:67),m?20:22,mint,mono,'letter-spacing="1.6"');
+    keys.forEach((key,j)=>{
+      const icon=prepareIcon(key),cx=m?66+j*116:384+j*212,y=top+(m?87:43),size=m?49:46;
+      if(key==='nextjs') art+=`<circle cx="${cx}" cy="${y}" r="${size/2+1.6}" fill="#d6eee2"/>`;
+      art+=`<svg x="${cx-size/2}" y="${y-size/2}" width="${size}" height="${size}" viewBox="${icon.view}">${icon.body}</svg>`;
+      art+=type(icons[key].label,cx,top+(m?145:98),m?(key==='tailwind'?17.8:19.4):24,cream,sans,'text-anchor="middle" font-weight="500"');
+    });
+  });
+  return svg(w,h,'Tecnologías',technologies,art);
 });
 
-const heading=(file,alt)=>picture(file,alt);
+pair('social-email',m=>{
+  const w=m?480:1200,h=m?230:203,p=m?26:48;
+  let art=`<g clip-path="url(#card)"><rect width="100%" height="100%" fill="#041b19"/>
+    <g transform="${m?'translate(-237 -7) scale(.64)':'translate(473 -26) scale(.63)'}">${panorama()}</g>
+    ${m?'<rect width="100%" height="100%" fill="url(#left)"/>':''}<rect width="100%" height="100%" fill="url(#shadow)"/>`;
+  art+=sectionTag('CONTACTO',p,m?44:58,mint);
+  art+=type('Hablemos.',p,m?109:149,m?55:80,cream,serif,'font-style="italic"');
+  art+=type(email,m?p:448,m?193:128,m?27:32,cream,sans,'font-weight="500"');
+  art+=arrow(m?423:822,m?193:126,mint);
+  art+='</g>';
+  return svg(w,h,'Hablemos',email,art,sceneDefs+`
+    <clipPath id="card"><rect width="${w}" height="${h}" rx="17"/></clipPath>
+    <linearGradient id="left"><stop offset=".23" stop-color="#041b19"/><stop offset=".7" stop-color="#041b19" stop-opacity="0"/></linearGradient>
+    <linearGradient id="shadow" x2="${m?0:1}" y2="${m?1:0}">
+      <stop offset="${m?'.40':'.56'}" stop-color="#041b19" stop-opacity="${m?0:1}"/>
+      <stop offset="${m?'.63':'.83'}" stop-color="#041b19" stop-opacity="${m?1:0}"/>
+    </linearGradient>`);
+});
+
 const md=[
- '<!-- Green Editorial · Generado por build-profile.mjs. Editar esta fuente. -->',
- picture('banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.'),
- '',
- heading('about-heading','01 / Sobre mí'),
- '',
- 'Soy **@rodricrooc**, ingeniero civil informático. Desarrollo experiencias web donde el código, el diseño y la experiencia de uso trabajan juntos.',
- '',
- 'Me gusta convertir ideas en productos con identidad. **Frame** une dos de mis intereses: tecnología y cine.',
- '',
- heading('projects','02 / Proyecto destacado'),
- '',
- linked('https://frame.sotos.workers.dev/','frame-project','Frame · Tu cine. Tus historias. Explorar mi proyecto de cine social.'),
- '',
- heading('stack-heading','03 / Tecnologías'),
- '',
- picture('stack','HTML, CSS, JavaScript, TypeScript, React, Next.js, Tailwind CSS, Node.js, Vite, Cloudflare, Git y GitHub.'),
- '',
- heading('connect','04 / Conectemos'),
- '',
- ...contacts.flatMap(channel=>[linked(channel.url,'social-'+channel.key,channel.title+' · '+channel.display),'']),
- heading('activity','05 / Actividad'),
- '',
- '<p><samp>Contribuciones reales · actualización diaria</samp></p>',
- '',
- '<img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Calendario 3D de mis contribuciones reales de GitHub" />',
- '',
- '<details>',
- '<summary>Abrir el calendario en tamaño completo</summary>',
- '',
- '[Ver calendario 3D](./profile-3d-contrib/profile-night-green.svg)',
- '',
- '</details>',
- '',
- '<p><samp>Snake mode</samp></p>',
- '',
- '<picture>',
- '  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg" />',
- '  <img src="./dist/github-snake.svg" width="100%" alt="Serpiente animada que recorre mis contribuciones reales" />',
- '</picture>',
- '',
- heading('library','06 / Biblioteca'),
- '',
- linked('https://git-scm.com/book/es/v2','book-git','Pro Git · Control de versiones, en español'),
- '',
- linked('https://www.typescriptlang.org/docs/handbook/intro.html','book-typescript','TypeScript Handbook · Documentación oficial'),
- '',
- linked('https://react.dev/learn','book-react','Learn React · Documentación oficial'),
- '',
- picture('footer','Seguir aprendiendo. Seguir construyendo.'),
- '',
- '<details>',
- '<summary>Créditos y recursos</summary>',
- '',
- 'Diseño Green Editorial con portadas originales creadas para este perfil. Variantes para escritorio y móvil; la cabecera respeta la preferencia de movimiento reducido.',
- '',
- 'Nombre: [Libre Bodoni Bold](https://github.com/impallari/Libre-Bodoni), bajo SIL Open Font License 1.1. Frame: [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda), versiones romana e itálica, bajo [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/bodonimoda/OFL.txt). Los títulos se dibujan con vectores para conservar su aspecto en todos los dispositivos.',
- '',
- 'Iconos: [Devicon](https://github.com/devicons/devicon). Calendario: [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib). Animación de contribuciones: [snk](https://github.com/Platane/snk).',
- '',
- '[Ver el código del perfil](https://github.com/rodricrooc/rodricrooc)',
- '',
- '</details>',
- ''
-].join('\n');
+  '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
+  picture('banner','RODRICROOC · Ingeniero Civil Informático · Desarrollo web. Follow the white rabbit.'),
+  'Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.',
+  '## Proyectos',
+  linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),
+  'En **Frame** puedes buscar por género, guardar películas para después o dejar que el azar elija por ti.',
+  linked(albumUrl,'anniversary','Álbum de aniversario · Web interactiva con fotos, música y una carta secreta. Ver el código en GitHub.'),
+  'El **álbum** se hojea con el dedo o el teclado. Al desplazarte hacia abajo, las fotos se despliegan en un collage.',
+  '## Tecnologías',
+  picture('stack',technologies),
+  '## Actividad',
+  '<picture>\n  <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />\n  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg" />\n  <img src="./dist/github-snake.svg" width="100%" alt="Mi calendario de contribuciones en GitHub" />\n</picture>',
+  '<details>\n<summary>Ver el calendario en 3D</summary>',
+  '<a href="./profile-3d-contrib/profile-night-green.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" /><img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Abrir calendario 3D animado" /></picture></a>',
+  '</details>',
+  '<details>\n<summary>Biblioteca de desarrollo web</summary>',
+  '- [Pro Git](https://git-scm.com/book/es/v2) · Control de versiones en español.\n- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) · Tipos y funciones con ejemplos.\n- [Learn React](https://react.dev/learn) · Componentes, eventos y estado.',
+  '</details>',
+  linked('mailto:'+email,'social-email','Hablemos · Escribir a '+email),
+  '[Mis repositorios](https://github.com/rodricrooc?tab=repositories) · [Código del perfil](https://github.com/rodricrooc/rodricrooc) · [Licencias](./THIRD_PARTY_NOTICES.md)',
+  '<details>\n<summary>Créditos</summary>',
+  'Tipografía de la portada y de Frame en [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Iconos de [Devicon](https://github.com/devicons/devicon).',
+  'GitHub Actions actualiza el calendario con [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) y [snk](https://github.com/Platane/snk).',
+  '</details>'
+].join('\n\n')+'\n';
 fs.writeFileSync(path.join(out,'README.md'),md);
-console.log('Green Editorial generado: serif vectorial, Frame simplificado y variantes móviles.');
 
 // Match the real contribution graphics to the profile without changing data,
 // dates, geometry, contribution levels or animation timing.
