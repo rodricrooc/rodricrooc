@@ -280,7 +280,7 @@ pair('social-email',m=>{
 
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
-  picture('banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.'),
+  picture('banner','RODRICROOC · Ingeniero Civil Informático. Follow the white rabbit.').replaceAll('.svg"', '.svg?v=matrix-1"'),
   'Diseño interfaces y escribo el código que las hace funcionar. Creé **Frame** para esas noches en que elegir una película toma más tiempo que verla.',
   '## Proyectos',
   linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),
