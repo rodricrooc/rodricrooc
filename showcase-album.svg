@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-labelledby="title desc"><title id="title">Álbum de aniversario</title><desc id="desc">Ver en GitHub el código del álbum de aniversario con fotos, música y una carta secreta.</desc><defs><radialGradient id="back" cx=".82" cy=".56" r=".68">
+      <stop stop-color="#542034"/><stop offset="1" stop-color="#080d0e"/>
+    </radialGradient>
+    <clipPath id="bounds"><rect x="1" y="1" width="1198" height="342" rx="16"/></clipPath>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="17" height="17"><circle cx="2" cy="2" r="1" fill="#ffbdc2"/></pattern></defs><rect x="1" y="1" width="1198" height="342" rx="16" fill="url(#back)" stroke="#58313c" stroke-width="2"/>
+    <g clip-path="url(#bounds)">
+    <rect x="666" y="0" width="534" height="344" fill="url(#dots)" opacity=".15"/><text x="48" y="55" fill="#ffbdc2" font-family="ui-monospace, SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="20" letter-spacing="2" font-weight="bold">02  /  WEB INTERACTIVA</text><text x="48" y="154" fill="#fff5df" font-family="Georgia, Times New Roman, serif" font-size="65" font-style="italic">Álbum de aniversario</text><g transform="translate(677 43) scale(1.16)"><g transform="translate(18 0)">
+    <circle cx="230" cy="109" r="102" fill="#230e23" stroke="#edac9e" stroke-width="2"/>
+    <circle cx="230" cy="109" r="45" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="49" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="53" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="57" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="61" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="65" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="69" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="73" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="77" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="81" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="85" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="89" fill="none" stroke="#ed8f9f" opacity=".27"/><circle cx="230" cy="109" r="93" fill="none" stroke="#ed8f9f" opacity=".27"/>
+    <path d="M230 109L255 13A99 99 0 0 1 319 67Z" fill="#f3a9ca" opacity=".18"/>
+    <circle cx="230" cy="109" r="37" fill="#ffa49c"/><circle cx="230" cy="109" r="7" fill="#401733"/>
+    <g transform="rotate(-11 125 135)">
+      <rect x="20" y="69" width="201" height="140" rx="5" fill="#ffe9cc"/>
+      <path d="M20 205l100-83 101 83" fill="#fbd3bb" stroke="#d38c79" stroke-width="2"/>
+      <path d="M20 72l95 81q6 5 12 0l94-81" fill="#ffefd9" stroke="#d38c79" stroke-width="2"/>
+      <path d="M121 167C56 126 107 100 121 129C140 98 182 130 121 167" fill="#b52845"/>
+    </g>
+    <path transform="translate(63 45) scale(1.6)" fill="#fff5df" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z"/><path transform="translate(105 28) scale(0.7)" fill="#fff5df" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z"/><path transform="translate(310 197) scale(1.2)" fill="#fff5df" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10Z"/>
+  </g></g><text x="48" y="214" fill="#e0e7e3" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="26" >Fotos, música y una carta secreta.</text><rect x="48" y="251" width="284" height="58" rx="29" fill="#ffbdc2"/><text x="171" y="288" fill="#320e18" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif" font-size="24" text-anchor="middle" font-weight="bold">Ver en GitHub</text><path d="M284 289l19-19m-18 0h18v18" fill="none" stroke="#320e18" stroke-width="2.7"/></g></svg>

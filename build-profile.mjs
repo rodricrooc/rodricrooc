@@ -62,68 +62,6 @@ function random(seed) {
   return () => (seed = (Math.imul(seed,1664525)+1013904223)>>>0)/4294967296;
 }
 
-// Landscape for the contact card.
-function panorama() {
-  const rnd=random(405);
-  const stars=repeat(120,()=>`<circle cx="${Math.floor(460+rnd()*740)}" cy="${Math.floor(258*rnd())}" r="${(.4+rnd()*1.45).toFixed(1)}" fill="#d4ffdb" opacity="${(.24+rnd()*.67).toFixed(2)}"/>`);
-  // Falling characters stay behind the mountains and out of the wordmark.
-  const rain=repeat(13,i=>{
-    const y=Math.floor(-120*rnd());
-    return `<g transform="translate(${595+i*48} ${y})"><g class="rain" style="animation-delay:-${i*1.7}s">`+
-      repeat(8,j=>txt('01{}[]*+<>/10'[Math.floor(rnd()*13)],0,j*19,15,mint,`opacity="${(j+1)*.022}"`))+'</g></g>';
-  });
-  const reflections=repeat(73,i=>{
-    const t=i/73, width=3+Math.floor((1-t)*62*rnd()), x=Math.floor(992-width/2+(rnd()-.5)*(150-68*t));
-    return `M${x} ${Math.floor(277+t*84)}h${width}`;
-  });
-  const pines=repeat(38,i=>{
-    const x=1060+i*4,y=Math.round(332-(x-1060)*.39),s=((.15+.85*rnd())*(.14+i*.022)).toFixed(2);
-    return `<use xlink:href="#fir" transform="translate(${x} ${y}) scale(${s})"/>`;
-  });
-  return `
-    <rect width="1200" height="412" fill="url(#sky)"/>
-    ${stars}${rain}
-    <g fill="none" stroke="#a0dfba" stroke-width="1" opacity=".48">
-      <circle cx="992" cy="179" r="143" stroke-dasharray="2 6"/>
-      <circle cx="992" cy="179" r="158"/>
-      <path d="M677 156Q861 -9 1083 43T1332 252"/>
-    </g>
-    <circle cx="992" cy="179" r="119" fill="url(#moon)"/>
-    <g stroke="#fffee6" opacity=".5"><path d="M810 158h175m88-16h102m-116 9h80M763 174h154m-87 6h125"/></g>
-    <g class="shine">${star(810,77,13)}${star(1134,109,9)}${star(694,184,8)}${star(842,112,5)}</g>
-    <g class="meteor"><path d="M856 89l-87 51" stroke="url(#trail)" stroke-width="2"/>${star(769,140,5)}</g>
-    <path d="M300 295V214L590 225 691 195 748 216 820 175 833 178 861 159 883 175 893 172 962 215 1008 190 1024 193 1063 169 1090 184 1148 139 1162 145 1200 111V296Z" fill="#64af93"/>
-    <path d="M751 228L861 159 833 192 849 187 814 220ZM895 202L962 215 1008 190 970 217 982 217 938 236ZM1051 215L1148 139 1130 164 1137 162 1096 209Z" fill="#cde6ba"/>
-    <path d="M355 295V248L646 220 699 230 752 191 767 201 778 199 846 241 904 209 917 215 945 204 1012 239 1116 178 1147 189 1200 152V298Z" fill="#287e6e"/>
-    <path d="M664 258L752 191 741 208 748 206 698 249M849 257L904 209 897 220 909 219 892 234M1032 232L1116 178 1103 198 1114 196 1060 236" fill="#60b599"/>
-    <path d="M0 287V230L589 198 681 253 761 227 781 234 809 220 914 258 958 242 991 263 1082 221 1101 228 1170 184 1200 190V288Z" fill="#115246"/>
-    <path d="M0 275L552 215 614 233 642 228 706 264 849 244 928 269 990 274 1122 239 1200 200V293H0Z" fill="#07342e"/>
-    <path d="M0 274H1200V412H0Z" fill="url(#lake)"/>
-    <path d="M700 276H1170M654 281H921M880 291h92m68 3h93M766 307h158m100 7h134M712 321h175m-160 12h226m-78 14h92" stroke="#8de2ba" stroke-width="2" opacity=".56"/>
-    <path d="${reflections}" stroke="#fff3bf" stroke-width="2" class="glint"/>
-    <g fill="#062421">${pines}<path d="M1200 264Q1123 309 1054 327L994 336 1034 339 976 355H1200Z"/></g>
-    <path d="M1200 297L1116 331 1078 333 998 373 826 412H1200Z" fill="#041915"/>
-    <path d="M0 244L565 266 724 310 793 308 852 322 882 325 905 337 899 348 871 351 859 370 834 375 807 412H0Z" fill="#051714"/>
-    <path d="M580 270L716 306 797 305 850 320 884 324 906 337 864 329 843 330 793 316 733 316Z" fill="#3b896f"/>
-    <path d="M813 340l62-6 24 5-34 1-17 17 1-14ZM795 373l39-17-19 18-34 15Z" fill="#113d32"/>
-    <g fill="#051714"><path d="M761 314l-13-28 18 21-2-19 9 16 9-20-4 22 17-12-12 19Z M869 328l-8-16 12 10 1-14 5 15 7-8-3 13Z"/></g>
-    <g transform="translate(808 238) scale(.88)" fill="#fff8e5">
-      <path d="M17 86C3 78 6 58 20 49Q33 41 34 32Q25 21 24 4Q34 5 42 28Q41 8 49 0Q56 13 49 29Q60 29 65 41Q65 47 53 48Q49 50 51 61L53 82Q63 83 61 87H42Q38 89 17 86Z"/>
-      <circle cx="8" cy="73" r="8"/><circle cx="55" cy="38" r="2.1" fill="#092c22"/>
-      <path fill="#aecdb9" d="M19 83Q46 87 34 60Q46 68 41 80L49 86H19Z"/>
-    </g>
-    <path d="M0 0H1200V412H0Z" fill="url(#fade)"/>`;
-}
-const sceneDefs=`
-  <radialGradient id="sky" cx="83%" cy="65%" r="65%" gradientTransform="translate(0 -0.35) scale(1 1.55)">
-    <stop stop-color="#b8f3bc"/><stop offset=".43" stop-color="#268575"/><stop offset=".76" stop-color="#0a423b"/><stop offset="1" stop-color="#051c1b"/>
-  </radialGradient>
-  <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#fffae9"/><stop offset="1" stop-color="#ffda89"/></linearGradient>
-  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#66b496"/><stop offset=".38" stop-color="#1c7666"/><stop offset="1" stop-color="#042421"/></linearGradient>
-  <linearGradient id="fade"><stop stop-color="#041b19"/><stop offset=".37" stop-color="#041b19" stop-opacity=".97"/><stop offset=".68" stop-color="#041b19" stop-opacity="0"/></linearGradient>
-  <linearGradient id="trail"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#fff5df" stop-opacity="0"/></linearGradient>
-  <path id="fir" d="M0 3L-2-7H-18L-8-25L-15-23L-6-40L-11-37L-3-56L-6-54L0-76L6-54L3-56L11-37L6-40L15-23L8-25L18-7H2L0 3Z"/>`;
-
 // A continuous loop of code. Two identical runs per column meet at the loop
 // boundary. Without motion the static transform keeps each column staggered.
 function welcome(m) {
@@ -200,32 +138,6 @@ const frameUrl='https://frame.sotos.workers.dev/';
 const albumUrl='https://github.com/rodricrooc/romantic-anniversary-website';
 const email='rodri.crooc@gmail.com';
 const sectionTag=(s,x,y,color)=>type(s,x,y,20,color,mono,'letter-spacing="2" font-weight="bold"');
-
-pair('frame-project',m=>{
-  const w=m?480:1200,h=m?568:400,p=m?26:48;
-  const defs=`<clipPath id="ticket"><rect width="${w}" height="${h}" rx="17"/></clipPath>
-    <linearGradient id="paper" x2="1" y2=".7"><stop stop-color="#fff8e7"/><stop offset="1" stop-color="#e8dabd"/></linearGradient>
-    <mask id="tear"><rect width="100%" height="100%" fill="white"/>
-      ${m?'':'<circle cx="1100" cy="0" r="17"/><circle cx="1100" cy="400" r="17"/>'}</mask>`;
-  let art=`<g clip-path="url(#ticket)" mask="url(#tear)"><rect width="100%" height="100%" fill="url(#paper)"/>
-    <rect x=".9" y=".9" width="${w-1.8}" height="${h-1.8}" rx="17" stroke="#b89b64" stroke-width="1.8" fill="none" opacity=".55"/>`;
-  art+=sectionTag('01   /   CINE SOCIAL',p,m?46:57,forest);
-  art+=star(m?438:1046,m?39:48,15,forest);
-  art+=lettering(italicWm,'Frame',p,m?154:196,w-2*p,m?83:106,forest,m);
-  art+=type('Tu cine. Tus historias.',m?240:p,m?198:250,m?30:37,forest,serif,m?'text-anchor="middle"':'');
-  art+=`<image xlink:href="${artUri}" x="${m?0:456}" y="${m?211:54}" width="${m?480:652}" height="${m?240:326}" preserveAspectRatio="xMidYMid meet"/>`;
-  art+=`<rect x="${p}" y="${m?475:292}" rx="33" width="${m?428:312}" height="66" fill="${forest}"/>`;
-  art+=type('Explorar Frame',m?117:83,m?518:335,27,cream,sans,'font-weight="600"');
-  art+=arrow(m?347:301,m?518:335,cream);
-  if(!m){
-    const rnd=random(987);
-    art+='<path d="M1100 18V382" stroke="#9c977c" stroke-width="2" stroke-dasharray="6 7"/>';
-    art+=type('35 MM',1150,60,19,forest,mono,'text-anchor="middle"');
-    art+=repeat(54,i=>`<path d="M1126 ${89+5*i}h48" stroke="${forest}" stroke-width="${1+Math.floor(rnd()*4)}"/>`);
-  }
-  return svg(w,h,'Frame · Cine social','Explora películas por género, guarda las que quieras ver o deja que el azar elija por ti.',art+'</g>',defs);
-});
-
 // A record slipping out of a sleeve, a letter and a heart seal.
 function keepsake() {
   return `<g transform="translate(18 0)">
@@ -242,18 +154,56 @@ function keepsake() {
     ${star(63,45,16)}${star(105,28,7)}${star(310,197,12)}
   </g>`;
 }
-pair('anniversary',m=>{
-  const w=m?480:1200,h=m?425:282,p=m?26:48;
-  let art=`<rect width="${w}" height="${h}" fill="url(#wine)" rx="17"/>
-    <g transform="${m?'translate(89 68) scale(.82)':'translate(763 28)'}">${keepsake()}</g>`;
-  art+=sectionTag('02   /   WEB INTERACTIVA',p,m?46:57,'#ffc8bb');
-  art+=arrow(w-p-21,m?48:60,cream);
-  art+=type('Álbum de aniversario',p,m?311:142,m?44:66,cream,serif,'font-style="italic"');
-  art+=type('Fotos, música y una carta secreta.',p,m?353:191,m?24:29,'#ffe2dc');
-  art+=type('Ver código en GitHub',p,m?397:246,m?22:24,cream,sans,'font-weight="bold"');
-  return svg(w,h,'Álbum de aniversario','Sitio personalizable con fotos, música y una carta secreta. Ver código en GitHub.',art,
-    '<linearGradient id="wine" x2="1" y2=".6"><stop stop-color="#4c1027"/><stop offset=".78" stop-color="#922740"/><stop offset="1" stop-color="#67172e"/></linearGradient>');
-});
+
+// The same grid, hierarchy and action area for both projects.
+const projects = [
+  {
+    file:'showcase-frame', label:'01  /  CINE SOCIAL', url:frameUrl,
+    title:'Frame', accent:'#89f7b9', ink:'#062216', glow:'#155039', edge:'#28533d',
+    caption:'Guarda películas o deja que el azar elija por ti.',
+    mobile:['Guarda películas o deja que','el azar elija por ti.'],
+    action:'Explorar Frame', alt:'Abrir Frame para buscar películas por género, guardar títulos o elegir uno al azar.'
+  },
+  {
+    file:'showcase-album', label:'02  /  WEB INTERACTIVA', url:albumUrl,
+    title:'Álbum de aniversario', accent:'#ffbdc2', ink:'#320e18', glow:'#542034', edge:'#58313c',
+    caption:'Fotos, música y una carta secreta.',
+    mobile:['Fotos, música','y una carta secreta.'],
+    action:'Ver en GitHub', alt:'Ver en GitHub el código del álbum de aniversario con fotos, música y una carta secreta.'
+  }
+];
+
+function projectCard(project,m) {
+  const {title,label,caption,mobile,action,glow,accent,ink,edge}=project;
+  const film=project.url===frameUrl;
+  const w=m?480:1200, h=m?544:344, p=m?26:48;
+  const defs=`<radialGradient id="back" cx="${m?'.50':'.82'}" cy="${m?'.52':'.56'}" r="${m?'.66':'.68'}">
+      <stop stop-color="${glow}"/><stop offset="1" stop-color="#080d0e"/>
+    </radialGradient>
+    <clipPath id="bounds"><rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16"/></clipPath>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="17" height="17"><circle cx="2" cy="2" r="1" fill="${accent}"/></pattern>`;
+  let art=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="url(#back)" stroke="${edge}" stroke-width="2"/>
+    <g clip-path="url(#bounds)">
+    <rect x="${m?0:666}" y="${m?216:0}" width="${m?480:534}" height="${m?213:h}" fill="url(#dots)" opacity=".15"/>`;
+  art+=sectionTag(label,p,m?44:55,accent);
+  if(film) {
+    art+=lettering(italicWm,title,p,m?133:163,m?300:508,m?68:83,cream);
+    art+=`<image xlink:href="${artUri}" x="${m?24:624}" y="${m?225:36}" width="${m?432:544}" height="${m?216:272}" preserveAspectRatio="xMidYMid meet"/>`;
+    art+=star(m?435:1116,m?37:44,14,accent);
+  } else {
+    art+=type(title,p,m?127:154,m?44:65,cream,serif,'font-style="italic"');
+    art+=`<g transform="${m?'translate(62 226) scale(.94)':'translate(677 43) scale(1.16)'}">${keepsake()}</g>`;
+    if(m) art+=star(435,37,14,accent);
+  }
+  if(m) art+=mobile.map((s,i)=>type(s,p,175+31*i,24,'#e0e7e3')).join('');
+  else art+=type(caption,p,214,26,'#e0e7e3');
+  const y=m?453:251, bw=m?428:284, bh=m?65:58;
+  art+=`<rect x="${p}" y="${y}" width="${bw}" height="${bh}" rx="${bh/2}" fill="${accent}"/>`;
+  art+=type(action,p+bw/2-(m?23:19),y+(m?42:37),m?26:24,ink,sans,'text-anchor="middle" font-weight="bold"');
+  art+=arrow(p+bw-(m?110:48),y+(m?42:38),ink);
+  return svg(w,h,title,project.alt,art+'</g>',defs);
+}
+for(const project of projects) pair(project.file,m=>projectCard(project,m));
 
 // Group related tools, keeping their official colors and readable labels.
 const groups=[
@@ -261,43 +211,24 @@ const groups=[
   ['DESARROLLO',['react','nextjs','tailwind','nodejs']],
   ['HERRAMIENTAS',['vite','cloudflare','git','github']]
 ];
-const technologies=groups.map(([label,keys])=>label.toLowerCase()+' · '+keys.map(k=>icons[k].label).join(', ')).join('. ');
-pair('stack',m=>{
-  const w=m?480:1200,h=m?528:360;
-  let art=`<rect width="${w}" height="${h}" rx="17" fill="#071f1d"/>`;
+const technologies=groups.map(([label,keys])=>label.charAt(0)+label.slice(1).toLowerCase()+' · '+keys.map(k=>icons[k].label).join(', ')).join('. ');
+pair('toolkit',m=>{
+  const w=m?480:1200,h=m?531:330;
+  let art=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="#070f0c" stroke="#254636" stroke-width="2"/>`;
   groups.forEach(([label,keys],i)=>{
-    const top=m?i*171+4:i*120;
-    if(i) art+=`<path d="M${m?24:44} ${top}H${m?456:1156}" stroke="#2a514a" stroke-width="1.5"/>`;
-    art+=type(label,m?25:45,top+(m?41:67),m?20:22,mint,mono,'letter-spacing="1.6"');
+    const top=i*(m?177:110);
+    if(i) art+=`<path d="M${m?26:48} ${top}H${m?454:1152}" stroke="#253d32" stroke-width="1.6"/>`;
+    art+=sectionTag(label,m?26:48,top+(m?41:62),mint);
     keys.forEach((key,j)=>{
-      const icon=prepareIcon(key),cx=m?66+j*116:384+j*212,y=top+(m?87:43),size=m?49:46;
+      const icon=prepareIcon(key);
+      const cx=m?46+216*(j%2):379+j*212, y=top+(m?83+55*Math.floor(j/2):40),size=m?36:42;
       if(key==='nextjs') art+=`<circle cx="${cx}" cy="${y}" r="${size/2+1.6}" fill="#d6eee2"/>`;
       art+=`<svg x="${cx-size/2}" y="${y-size/2}" width="${size}" height="${size}" viewBox="${icon.view}">${icon.body}</svg>`;
-      art+=type(icons[key].label,cx,top+(m?145:98),m?(key==='tailwind'?17.8:19.4):24,cream,sans,'text-anchor="middle" font-weight="500"');
+      art+=type(icons[key].label,m?cx+32:cx,m?y+8:top+90,m?23:24,cream,sans,m?'':'text-anchor="middle"');
     });
   });
   return svg(w,h,'Tecnologías',technologies,art);
 });
-
-pair('social-email',m=>{
-  const w=m?480:1200,h=m?230:203,p=m?26:48;
-  let art=`<g clip-path="url(#card)"><rect width="100%" height="100%" fill="#041b19"/>
-    <g transform="${m?'translate(-237 -7) scale(.64)':'translate(473 -26) scale(.63)'}">${panorama()}</g>
-    ${m?'<rect width="100%" height="100%" fill="url(#left)"/>':''}<rect width="100%" height="100%" fill="url(#shadow)"/>`;
-  art+=sectionTag('CONTACTO',p,m?44:58,mint);
-  art+=type('Hablemos.',p,m?109:149,m?55:80,cream,serif,'font-style="italic"');
-  art+=type(email,m?p:448,m?193:128,m?27:32,cream,sans,'font-weight="500"');
-  art+=arrow(m?423:822,m?193:126,mint);
-  art+='</g>';
-  return svg(w,h,'Hablemos',email,art,sceneDefs+`
-    <clipPath id="card"><rect width="${w}" height="${h}" rx="17"/></clipPath>
-    <linearGradient id="left"><stop offset=".23" stop-color="#041b19"/><stop offset=".7" stop-color="#041b19" stop-opacity="0"/></linearGradient>
-    <linearGradient id="shadow" x2="${m?0:1}" y2="${m?1:0}">
-      <stop offset="${m?'.40':'.56'}" stop-color="#041b19" stop-opacity="${m?0:1}"/>
-      <stop offset="${m?'.63':'.83'}" stop-color="#041b19" stop-opacity="${m?1:0}"/>
-    </linearGradient>`);
-});
-
 
 // Small, individually clickable links fit in one row on a phone.
 const links=[
@@ -310,45 +241,86 @@ const nav=links.map(([id,label,url,width,icon])=>{
     <g transform="translate(10 8) scale(.66)" fill="none" stroke="#7fffae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`
     +txt(label,34,20,12,'#f7f4e9','letter-spacing="1" font-weight="bold"');
   save('link-'+id,svg(width*2,64,label,'',`<g transform="scale(2)">${body}</g>`));
-  return `<a href="${url}"><img src="./link-${id}.svg" alt="${label}" width="${width}" height="32" /></a>`;
+  return `<a href="${url}"><img src="./link-${id}.svg" alt="${label}" width="${Math.round(width*.905)}" height="29" /></a>`;
 }).join(' ');
 
 // The white rabbit returns as a small pixel mark by the introduction.
-save('rabbit',svg(32,32,'Conejo blanco','',`
+const rabbit=`
   <g shape-rendering="crispEdges">
     <path fill="#0a3220" d="M9 0h5v3h2v6h2V2h2V0h5v10h-2v2h3v3h3v6h-3v2h-4v4h3v4H5v-2H1v-6h3v-4h3v-3h5v-4H9Z"/>
     <path fill="#fff7e9" d="M11 2h2v3h1v5h-3ZM21 2h2v7h-2v3h-2V9h1V4h1ZM14 12h7v2h3v3h3v3h-4v1h-3v7h3v1H7v-3H3v-2h3v-4h3v-2h5Z"/>
     <path fill="#062d1a" d="M21 16h2v2h-2Z"/><path fill="#4cc48b" d="M12 22h3v2h2v3h-2v-2h-3Z"/>
-  </g>`));
-const heading=(label,icon='')=>`<h2 align="center">${icon}<em>${label}</em></h2>`;
+  </g>`;
+save('rabbit',svg(32,32,'Conejo blanco','',rabbit));
 
+// The same rabbit and green code as the welcome, with a quiet area for the address.
+pair('contact-matrix',m=>{
+  const w=m?480:1200,h=m?182:156, p=m?26:48;
+  const rnd=random(524), by=m?67:83;
+  const columns=repeat(m?7:13,i=>{
+    const x=w-12-i*23, y=-Math.floor(12+rnd()*67);
+    const code=repeat(12,j=>`<tspan x="${x}" y="${y+j*23}" opacity="${(.15+.5*rnd()).toFixed(2)}">${'0123456789アイウエオテ'[Math.floor(rnd()*16)]}</tspan>`);
+    return `<text opacity="${(.64-.038*i).toFixed(2)}">${code}</text>`;
+  });
+  let art=`<rect x="1" y="1" rx="16" width="${w-2}" height="${h-2}" fill="#040d09" stroke="#214936" stroke-width="2"/>
+    <g clip-path="url(#clip)" text-anchor="middle" fill="#55ef9a" font-size="18" font-family="${mono}">${columns}</g>
+    <g transform="translate(${m?371:1014} ${m?18:31}) scale(${m?2.1:3})">${rabbit}</g>`;
+  art+=type('Hablemos.',p,m?73:100,m?58:72,cream,serif,'font-style="italic"');
+  art+=txt(email,m?p:433,m?143:by+6,m?27:30,mint);
+  art+=arrow(m?424:861,m?142:by+6,mint);
+  return svg(w,h,'Hablemos',email,art,`<clipPath id="clip"><rect x="2" y="2" width="${w-4}" height="${m?95:h-4}" rx="15"/></clipPath>`);
+});
+
+
+// Native section headings remain navigable in the GitHub outline.
+const marks={
+  projects:'<path fill="#fff7e9" d="M2 6h12v3h16v18H2z"/><path fill="#68efaa" d="M2 12h28v15H2z"/><path d="m12 16-4 4 4 4m8-8 4 4-4 4m-3-9-2 10" fill="none" stroke-width="2"/>',
+  tools:'<path d="m3 20 13-6 13 6v4l-13 6-13-6z" fill="#46c489"/><path d="m3 14 13-6 13 6v4l-13 6-13-6z" fill="#9af7c5"/><path d="M3 9 16 3l13 6v3l-13 6-13-6z" fill="#fff7e9"/>',
+  activity:'<path fill="#fff7e9" d="M3 17h6v11H3zm20-5h6v16h-6z"/><path fill="#6ef8b1" d="M13 4h6v24h-6z"/>'
+};
+for(const [id,shape] of Object.entries(marks)){
+  save('mark-'+id,svg(32,32,id,'',`<g stroke="#0a3220" stroke-width="2.3" stroke-linejoin="round">${shape}</g>`));
+}
+const heading=(label,icon)=>`<h2 align="center"><img src="./${icon}.svg" width="25" height="25" align="middle" alt="" /> <em>${label}</em></h2>`;
+const center=content=>`<p align="center">${content}</p>`;
+const details=(label,body)=>`<details>\n<summary>${label}</summary>\n\n${body}\n\n</details>`;
+const library=[
+  '- [Pro Git](https://git-scm.com/book/es/v2) · Control de versiones en español.',
+  '- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) · Tipos y funciones con ejemplos.',
+  '- [Learn React](https://react.dev/learn) · Componentes, eventos y estado.'
+].join('\n');
+const credits=[
+  '[Código del perfil](https://github.com/rodricrooc/rodricrooc) · [Licencias](./THIRD_PARTY_NOTICES.md)',
+  'La portada usa [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y el nombre de Frame usa [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Los iconos de tecnologías son de [Devicon](https://github.com/devicons/devicon).',
+  'GitHub Actions actualiza las contribuciones con [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) y [snk](https://github.com/Platane/snk).'
+].join('\n\n');
+const activity=`<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg" />
+  <img src="./dist/github-snake.svg" width="100%" alt="Mi calendario de contribuciones en GitHub" />
+</picture>`;
+const calendar=`<a href="./profile-3d-contrib/profile-night-green.svg">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />
+  <img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Abrir calendario 3D animado" />
+</picture>
+</a>`;
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
-  '<p align="center">'+picture('welcome-matrix','Welcome to my GitHub · RODRICROOC · Follow the white rabbit.')+'</p>',
-  '<p align="center">'+nav+'</p>',
-  heading('Sobre mí','<img src="./rabbit.svg" width="27" height="27" alt="" /> '),
-  '<p align="center"><strong>Ingeniero Civil Informático</strong><br />Diseño interfaces y escribo el código que las hace funcionar.<br />Creé <strong>Frame</strong> para esas noches en que elegir una película toma más tiempo que verla.</p>',
-  heading('Proyectos'),
-  linked(frameUrl,'frame-project','Explorar Frame · Mi proyecto de cine social.'),
-  'En **Frame** puedes buscar por género, guardar películas para después o dejar que el azar elija por ti.',
-  linked(albumUrl,'anniversary','Álbum de aniversario · Web interactiva con fotos, música y una carta secreta. Ver el código en GitHub.'),
-  'El **álbum** se hojea con el dedo o el teclado. Al desplazarte hacia abajo, las fotos se despliegan en un collage.',
-  heading('Tecnologías'),
-  picture('stack',technologies),
-  heading('Actividad'),
-  '<picture>\n  <source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" />\n  <source media="(prefers-color-scheme: dark)" srcset="./dist/github-snake-dark.svg" />\n  <img src="./dist/github-snake.svg" width="100%" alt="Mi calendario de contribuciones en GitHub" />\n</picture>',
-  '<details>\n<summary>Ver el calendario en 3D</summary>',
-  '<a href="./profile-3d-contrib/profile-night-green.svg"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./profile-3d-contrib/profile-green.svg" /><img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Abrir calendario 3D animado" /></picture></a>',
-  '</details>',
-  '<details>\n<summary>Biblioteca de desarrollo web</summary>',
-  '- [Pro Git](https://git-scm.com/book/es/v2) · Control de versiones en español.\n- [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html) · Tipos y funciones con ejemplos.\n- [Learn React](https://react.dev/learn) · Componentes, eventos y estado.',
-  '</details>',
-  linked('mailto:'+email,'social-email','Hablemos · Escribir a '+email),
-  '[Mis repositorios](https://github.com/rodricrooc?tab=repositories) · [Código del perfil](https://github.com/rodricrooc/rodricrooc) · [Licencias](./THIRD_PARTY_NOTICES.md)',
-  '<details>\n<summary>Créditos</summary>',
-  'Tipografía de la portada y de Frame en [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Iconos de [Devicon](https://github.com/devicons/devicon).',
-  'GitHub Actions actualiza el calendario con [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) y [snk](https://github.com/Platane/snk).',
-  '</details>'
+  center(picture('welcome-matrix','Welcome to my GitHub · RODRICROOC · Follow the white rabbit.')),
+  center(nav),
+  heading('Sobre mí','rabbit'),
+  center('<strong>Ingeniero Civil Informático</strong><br />Diseño interfaces y escribo el código que las hace funcionar.<br />Creé <strong>Frame</strong> para esas noches en que elegir una película toma más tiempo que verla.'),
+  heading('Proyectos','mark-projects'),
+  ...projects.map(project=>center(linked(project.url,project.file,project.alt))),
+  heading('Tecnologías','mark-tools'),
+  center(picture('toolkit',technologies)),
+  details('Biblioteca de desarrollo web',library),
+  heading('Actividad','mark-activity'),
+  center(activity),
+  details('Ver el calendario en 3D',calendar),
+  center(linked('mailto:'+email,'contact-matrix','Hablemos · Escribir a '+email)),
+  details('Código, licencias y créditos',credits)
 ].join('\n\n')+'\n';
 fs.writeFileSync(path.join(out,'README.md'),md);
 
