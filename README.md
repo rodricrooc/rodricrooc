@@ -30,9 +30,27 @@
 <h2 align="center"><img src="./mark-tools.svg" width="25" height="25" align="middle" alt="" /> <em>Tecnologías</em></h2>
 
 <p align="center"><picture>
-  <source media="(max-width: 820px)" srcset="./toolkit-mobile.svg" />
-  <img src="./toolkit.svg" width="100%" alt="Lenguajes · HTML, CSS, JavaScript, TypeScript. Desarrollo · React, Next.js, Tailwind CSS, Node.js. Herramientas · Vite, Cloudflare, Git, GitHub" />
+  <source media="(max-width: 820px)" srcset="./stack-core-mobile.svg" />
+  <img src="./stack-core.svg" width="100%" alt="Web · HTML, CSS, JavaScript, TypeScript. Interfaces · React, Next.js, Tailwind CSS, shadcn/ui. Java web · Java, Jakarta EE, Tomcat, Maven. Datos · SQL, MySQL, SQLite, Drizzle ORM. Entorno web · Node.js, npm, Vite, ESLint. Git y nube · Git, GitHub, Docker, Cloudflare" />
 </picture></p>
+
+<details>
+<summary>Más herramientas, bibliotecas e IA</summary>
+
+<p align="center"><picture>
+  <source media="(max-width: 820px)" srcset="./stack-more-mobile.svg" />
+  <img src="./stack-more.svg" width="100%" alt="Gráficos · Three.js, WebGL, SVG, Canvas. Java y datos · Servlets, JSP, JDBC, DBeaver. Desarrollo · VS Code, NetBeans, Bash, PowerShell. Despliegue · GitHub Actions, Cloudflare Workers, Cloudflare D1, Wrangler. IA · Ollama, Open WebUI, OpenCode, Codex" />
+</picture></p>
+
+- **Componentes** · Radix UI, Base UI, Lucide React, Sonner, Embla Carousel, Vaul, cmdk y react-resizable-panels.
+- **Formularios y datos** · React Hook Form, React DayPicker, input-otp, Recharts y Drizzle Kit.
+- **Estilos** · PostCSS, next-themes, clsx, Class Variance Authority, tailwind-merge y tw-animate-css.
+- **Formatos de datos** · JSON y XML.
+- **Otras dependencias** · vinext, Zod, date-fns y qrcode-generator.
+- **Herramientas de escritorio** · GitHub Desktop y Wireshark con Npcap.
+- **Modelos locales** · Qwen3-Coder, Qwen2.5-Coder, gpt-oss, DeepSeek-R1 y Llama 3.2.
+
+</details>
 
 <details>
 <summary>Biblioteca de desarrollo web</summary>
@@ -75,7 +93,7 @@
 
 [Código del perfil](https://github.com/rodricrooc/rodricrooc) · [Licencias](./THIRD_PARTY_NOTICES.md)
 
-La portada usa [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y el nombre de Frame usa [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Los iconos de tecnologías son de [Devicon](https://github.com/devicons/devicon).
+La portada usa [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y el nombre de Frame usa [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Algunos iconos provienen de [Devicon](https://github.com/devicons/devicon).
 
 GitHub Actions actualiza las contribuciones con [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) y [snk](https://github.com/Platane/snk).
 

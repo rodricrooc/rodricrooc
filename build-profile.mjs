@@ -205,30 +205,92 @@ function projectCard(project,m) {
 }
 for(const project of projects) pair(project.file,m=>projectCard(project,m));
 
-// Group related tools, keeping their official colors and readable labels.
-const groups=[
-  ['LENGUAJES',['html','css','javascript','typescript']],
-  ['DESARROLLO',['react','nextjs','tailwind','nodejs']],
-  ['HERRAMIENTAS',['vite','cloudflare','git','github']]
+
+// Devicon SVG sources (MIT, see THIRD_PARTY_NOTICES.md). All artwork is local.
+const devicons=JSON.parse(fs.readFileSync(new URL('./assets/tech-icons.json',import.meta.url),'utf8'));
+const labels={
+  java:'Java',tomcat:'Tomcat',mysql:'MySQL',sqlite:'SQLite',docker:'Docker',shadcn:'shadcn/ui',
+  cloudflareworkers:'Workers',githubactions:'GitHub Actions',npm:'npm',maven:'Maven',dbeaver:'DBeaver',
+  netbeans:'NetBeans',ollama:'Ollama',vscode:'VS Code',powershell:'PowerShell',eslint:'ESLint',
+  threejs:'Three.js',webgl:'WebGL',codex:'Codex',bash:'Bash'
+};
+for(const [key,source] of Object.entries(devicons)){
+  if(!labels[key]) throw Error('Missing technology label for '+key);
+  icons[key]={label:labels[key],svg:source};
+}
+// Small vector symbols for tools without an icon in the bundled set.
+function symbol(key,label,art) {
+  icons[key]={label,svg:`<svg viewBox="0 0 32 32">${art}</svg>`};
+}
+function database(fill,shadow) {
+  return `<path d="M3 7v18c0 7 26 7 26 0V7" fill="${shadow}"/>
+    <ellipse cx="16" cy="7" rx="13" ry="5" fill="${fill}"/>
+    <path d="M3 13c0 7 26 7 26 0M3 20c0 7 26 7 26 0" stroke="${fill}" stroke-width="2" fill="none"/>`;
+}
+symbol('sql','SQL',database('#9be7ff','#216ba8'));
+symbol('jakarta','Jakarta EE','<path d="M18 1 3 22l15-4Z" fill="#ffbd43"/><path d="M20 6v12l9 4Z" fill="#e68434"/><path d="M2 25q7-6 15-3t14 1q-5 6-14 3T2 25m3 4q6-4 12-2t10 1q-3 4-11 2T5 29" fill="#64bfe3"/>');
+symbol('drizzle','Drizzle ORM','<path d="m3 16 5-9m2 18 5-9m2 0 5-9m2 18 5-9" stroke="#c5f74f" stroke-width="4" stroke-linecap="round"/>');
+symbol('svg','SVG','<g stroke="#ffb537" stroke-width="4.6" stroke-linecap="round"><path d="M16 3v26M3 16h26M7 7l18 18M25 7 7 25"/></g><circle cx="16" cy="16" r="5" fill="#101210"/>');
+symbol('canvas','Canvas','<rect x="2" y="4" width="28" height="24" rx="4" fill="#85d6fb"/><circle cx="22" cy="10" r="3" fill="#ffea8e"/><path d="M4 25 13 12l6 8 4-4 6 9Z" fill="#184365"/>');
+symbol('servlets','Servlets','<g fill="none" stroke="#71c2f5" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h25l-6-6m7 18H4l6 6"/></g>');
+symbol('jsp','JSP','<path fill="#ffba6d" d="M4 2h16l8 8v20H4Z"/><path fill="#fff0ba" d="M20 2v9h8Z"/><path d="m12 15-5 5 5 5m8-10 5 5-5 5m-3-11-2 12" stroke="#2f1e04" stroke-width="2.4" fill="none"/>');
+symbol('jdbc','JDBC','<path d="M10 3v9m12-9v9M16 22v8" stroke="#ffcf7f" stroke-width="4" stroke-linecap="round"/><path d="M5 10h22v4a11 11 0 1 1-22 0Z" fill="#ec8c4c"/><path d="M12 15h8" stroke="#ffecba" stroke-width="3"/>');
+symbol('d1','D1',database('#ffc487','#ac5018'));
+symbol('wrangler','Wrangler','<rect x="1" y="3" width="30" height="26" rx="5" fill="#f58628"/><path d="m7 10 6 6-6 6m9 0h9" fill="none" stroke="white" stroke-width="3"/>');
+symbol('opencode','OpenCode','<path d="M4 2h24v28H4Zm6 6v16h12V8Z" fill="#edeeee" fill-rule="evenodd"/><path fill="#969c9d" d="M10 16h12v8H10z"/>');
+symbol('webui','Open WebUI','<rect x="1.5" y="3" width="29" height="26" rx="6" fill="#f8f8f8"/><path d="M7 12v8m6-12v16m6-14v12m6-9v6" stroke="#141918" stroke-width="3" stroke-linecap="round"/>');
+
+const coreGroups=[
+  ['Web',['html','css','javascript','typescript']],
+  ['Interfaces',['react','nextjs','tailwind','shadcn']],
+  ['Java web',['java','jakarta','tomcat','maven']],
+  ['Datos',['sql','mysql','sqlite','drizzle']],
+  ['Entorno web',['nodejs','npm','vite','eslint']],
+  ['Git y nube',['git','github','docker','cloudflare']]
 ];
-const technologies=groups.map(([label,keys])=>label.charAt(0)+label.slice(1).toLowerCase()+' · '+keys.map(k=>icons[k].label).join(', ')).join('. ');
-pair('toolkit',m=>{
-  const w=m?480:1200,h=m?531:330;
-  let art=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="#070f0c" stroke="#254636" stroke-width="2"/>`;
-  groups.forEach(([label,keys],i)=>{
-    const top=i*(m?177:110);
-    if(i) art+=`<path d="M${m?26:48} ${top}H${m?454:1152}" stroke="#253d32" stroke-width="1.6"/>`;
-    art+=sectionTag(label,m?26:48,top+(m?41:62),mint);
-    keys.forEach((key,j)=>{
-      const icon=prepareIcon(key);
-      const cx=m?46+216*(j%2):379+j*212, y=top+(m?83+55*Math.floor(j/2):40),size=m?36:42;
-      if(key==='nextjs') art+=`<circle cx="${cx}" cy="${y}" r="${size/2+1.6}" fill="#d6eee2"/>`;
-      art+=`<svg x="${cx-size/2}" y="${y-size/2}" width="${size}" height="${size}" viewBox="${icon.view}">${icon.body}</svg>`;
-      art+=type(icons[key].label,m?cx+32:cx,m?y+8:top+90,m?23:24,cream,sans,m?'':'text-anchor="middle"');
+const moreGroups=[
+  ['Gráficos',['threejs','webgl','svg','canvas']],
+  ['Java y datos',['servlets','jsp','jdbc','dbeaver']],
+  ['Desarrollo',['vscode','netbeans','bash','powershell']],
+  ['Despliegue',['githubactions','cloudflareworkers','d1','wrangler']],
+  ['IA',['ollama','webui','opencode','codex']]
+];
+
+
+function techPanel(file,title,groups) {
+  const description=groups.map(([label,keys])=>label+' · '+keys.map(k=>(['cloudflareworkers','d1'].includes(k)?'Cloudflare ':'')+icons[k].label).join(', ')).join('. ');
+  pair(file,m=>{
+    const w=m?480:1200, row=m?158:100, h=groups.length*row+10;
+    let art=`<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="16" fill="#070f0c" stroke="#254636" stroke-width="2"/>`;
+    groups.forEach(([label,keys],i)=>{
+      if(keys.length!==4) throw Error('Expected four entries in '+label);
+      const top=i*row+5;
+      if(i) art+=`<path d="M${m?26:48} ${top}H${m?454:1152}" stroke="#253d32" stroke-width="1.5"/>`;
+      art+=sectionTag(label.toUpperCase(),m?26:48,top+(m?35:57),mint);
+      keys.forEach((key,j)=>{
+        const {view,body}=prepareIcon(key);
+        const cx=m?43+220*(j%2):379+j*212, y=top+(m?71+51*Math.floor(j/2):33),size=m?34:39;
+        const pale=['nextjs','tomcat','bash','dbeaver','sqlite'].includes(key);
+        if(pale) art+=`<circle cx="${cx}" cy="${y}" r="${size/2+1.4}" fill="#e8f2ed"/>`;
+        let shapes=body;
+        if(key==='threejs')shapes='<g stroke="#ecf8f3" stroke-width="1.7" stroke-linejoin="round">'+shapes+'</g>';
+        if(key==='eslint')shapes=body.replaceAll('#4b32c3','#8471fa').replaceAll('#8080f2','#bbb5ff');
+        if(key==='mysql')shapes=body.replaceAll('#00618A','#59c2f2');
+        if(key==='java')shapes=body.replaceAll('#0074BD','#51bcfa');
+        if(key==='ollama'||key==='threejs')shapes=body.replace(/#000000|#000\b/g,'#ecf8f3');
+        const tone=key==='webgl'?'#ff7979':'#f4f8f3';
+        const fill=['shadcn','webgl','threejs'].includes(key)?` fill="${tone}"`:'';
+        art+=`<svg x="${cx-size/2}" y="${y-size/2}" width="${size}" height="${size}" viewBox="${view}"${fill}>${shapes}</svg>`;
+        const name=icons[key].label;
+        art+=type(name,m?cx+29:cx,m?y+8:top+80,m?(name.length>12?20:22):23,cream,sans,m?'':'text-anchor="middle"');
+      });
     });
+    return svg(w,h,title,description,art);
   });
-  return svg(w,h,'Tecnologías',technologies,art);
-});
+  return description;
+}
+const technologies=techPanel('stack-core','Tecnologías',coreGroups);
+const extras=techPanel('stack-more','Herramientas e integraciones',moreGroups);
 
 // Small, individually clickable links fit in one row on a phone.
 const links=[
@@ -291,7 +353,7 @@ const library=[
 ].join('\n');
 const credits=[
   '[Código del perfil](https://github.com/rodricrooc/rodricrooc) · [Licencias](./THIRD_PARTY_NOTICES.md)',
-  'La portada usa [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y el nombre de Frame usa [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Los iconos de tecnologías son de [Devicon](https://github.com/devicons/devicon).',
+  'La portada usa [Libre Bodoni](https://github.com/impallari/Libre-Bodoni) y el nombre de Frame usa [Bodoni Moda](https://github.com/google/fonts/tree/main/ofl/bodonimoda). Algunos iconos provienen de [Devicon](https://github.com/devicons/devicon).',
   'GitHub Actions actualiza las contribuciones con [github-profile-3d-contrib](https://github.com/yoshi389111/github-profile-3d-contrib) y [snk](https://github.com/Platane/snk).'
 ].join('\n\n');
 const activity=`<picture>
@@ -305,6 +367,18 @@ const calendar=`<a href="./profile-3d-contrib/profile-night-green.svg">
   <img src="./profile-3d-contrib/profile-night-green.svg" width="100%" alt="Abrir calendario 3D animado" />
 </picture>
 </a>`;
+const moreTech=[
+  center(picture('stack-more',extras)),
+  [
+    '- **Componentes** · Radix UI, Base UI, Lucide React, Sonner, Embla Carousel, Vaul, cmdk y react-resizable-panels.',
+    '- **Formularios y datos** · React Hook Form, React DayPicker, input-otp, Recharts y Drizzle Kit.',
+    '- **Estilos** · PostCSS, next-themes, clsx, Class Variance Authority, tailwind-merge y tw-animate-css.',
+    '- **Formatos de datos** · JSON y XML.',
+    '- **Otras dependencias** · vinext, Zod, date-fns y qrcode-generator.',
+    '- **Herramientas de escritorio** · GitHub Desktop y Wireshark con Npcap.',
+    '- **Modelos locales** · Qwen3-Coder, Qwen2.5-Coder, gpt-oss, DeepSeek-R1 y Llama 3.2.'
+  ].join('\n')
+].join('\n\n');
 const md=[
   '<!-- Generado por build-profile.mjs. Edita el generador para conservar los cambios. -->',
   center(picture('welcome-matrix','Welcome to my GitHub · RODRICROOC · Follow the white rabbit.')),
@@ -314,7 +388,8 @@ const md=[
   heading('Proyectos','mark-projects'),
   ...projects.map(project=>center(linked(project.url,project.file,project.alt))),
   heading('Tecnologías','mark-tools'),
-  center(picture('toolkit',technologies)),
+  center(picture('stack-core',technologies)),
+  details('Más herramientas, bibliotecas e IA',moreTech),
   details('Biblioteca de desarrollo web',library),
   heading('Actividad','mark-activity'),
   center(activity),
